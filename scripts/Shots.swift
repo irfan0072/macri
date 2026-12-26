@@ -73,8 +73,9 @@ import SwiftUI
       let ed = Editor()
       let store = dir.appending(path: "library")
       let names = ["Product demo", "Bug report", site ? "Release notes" : "নতুন ফিচার", "Onboarding walkthrough"]
+        + (site ? ["Weekly update", "Settings tour", "Checkout flow", "Welcome video"] : [])
       for (i, n) in names.enumerated() {
-        var p = Project(path: movie.path, clips: [Span(start: 0, end: 8 - Double(i))])
+        var p = Project(path: movie.path, clips: [Span(start: 0, end: 8 - Double(i) * 0.8)])
         p.name = n
         try! Editor.write(p, to: store.appending(path: "\(i).macri"))
       }
