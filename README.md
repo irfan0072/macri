@@ -1,92 +1,172 @@
 <p align="center">
-  <img src="assets/icon.svg" width="144" height="144" alt="Macri app icon">
+  <img src="assets/readme/hero.webp" width="100%" alt="Macri: screen recordings people can follow. The Macri editor shows a zoomed product demo, a camera picture and a timeline.">
 </p>
+
 <h1 align="center">Macri</h1>
-<p align="center"><b>The screen recorder for noncommercial use for Mac that zooms in for you.</b></p>
+
 <p align="center">
-  <a href="../../releases/latest">Download</a> ·
-  <a href="#use-it">Use it</a> ·
-  <a href="#build-it">Build it</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  A small, native screen recorder and editor for Mac.<br>
+  Free for noncommercial use. No account, watermark or upload.
 </p>
-<p align="center">macOS 15 or later · Apple silicon and Intel · PolyForm Noncommercial License 1.0.0</p>
 
-![The Macri editor with a zoomed product demo, a camera picture and a timeline](web/static/editor.webp)
+<p align="center">
+  <a href="https://github.com/irfan0072/macri/releases"><img src="https://img.shields.io/badge/Download-for_Mac-6a55ff?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a>
+</p>
 
-Record your screen, voice and camera, draw while you talk, and get automatic zooms on your clicks. The editor opens when you stop. No account, watermark, analytics or upload.
+<p align="center">
+  <a href="#use-it">Use it</a> &nbsp;·&nbsp;
+  <a href="#everything-it-does">Features</a> &nbsp;·&nbsp;
+  <a href="#build-it">Build it</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp;
+  <a href="#license">License</a>
+</p>
 
-## What it does
+<br>
 
-| | |
-|---|---|
-| **Record** | Screen, window or area, up to 4K and 60 fps, with Mac sound, microphone and camera on separate tracks |
-| **Draw live** | Pen, highlighter, arrows, shapes, step numbers, spotlight and blur, all editable later |
-| **Auto zoom** | Clicks become zooms you can move, resize or delete |
-| **Edit** | Split, trim, change clip speed, cut pauses, clean up voice, add music |
-| **Captions** | Speech recognition on your Mac, SRT import and export |
-| **Look** | Backgrounds, padding, corners, shadow, crop, logo and camera styles |
-| **Export** | MP4 (H.264 or HEVC) or GIF up to 60 seconds |
+## Click, and it zooms
 
-![The Macri recording bar with Screen, Window, Area, Mic, Mac sound, Camera and Record](web/static/recorder.webp)
+Record as usual. Macri turns your clicks into zooms and opens the video ready to edit. Your camera and captions are there if you want them.
+
+<p align="center">
+  <img src="assets/readme/demo.webp" width="100%" alt="Animated demo: the pointer clicks a chart bar and then a Share report button. The video zooms in on each click, with captions and a round camera picture.">
+</p>
+
+## Start from one small bar
+
+Choose the screen, a window or an area. Turn on your microphone, Mac sound and camera, then press Record.
+
+<p align="center">
+  <img src="assets/readme/recorder.webp" width="100%" alt="Macri recording bar with Screen, Window, Area, Mic, Mac sound, Camera, Options, Videos and Record">
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/readme/drawn.webp" alt="A recording with a yellow box, a red arrow and numbered steps drawn on it">
+      <h3>Draw while you talk</h3>
+      <p>Pen, arrows, shapes, step numbers, spotlight and blur. Every drawing stays editable after you stop.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/readme/polish.webp" alt="The editor's side panel with Auto zoom, Cut pauses, Clean voice, Captions, looks and backgrounds">
+      <h3>Polish in a few clicks</h3>
+      <p>Cut pauses, clean up your voice, add captions and pick a look.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/readme/library.webp" alt="The Your videos screen with a grid of recordings">
+      <h3>Find every video again</h3>
+      <p>All recordings are in one place and saved as you edit.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/readme/setup.webp" alt="The setup assistant explaining how to allow screen recording">
+      <h3>Get help with permissions</h3>
+      <p>A setup assistant shows each macOS step the first time.</p>
+    </td>
+  </tr>
+</table>
+
+## Everything it does
+
+| Step | What you get |
+|:--|:--|
+| **Record** | Screen, window or area, up to 4K and 60 fps. Mac sound, microphone and camera are saved on separate tracks. |
+| **Zoom** | Automatic zooms on clicks. Move, resize, delete, add your own or follow the cursor. |
+| **Draw** | Pen, highlighter, line, arrow, box, circle, step numbers, spotlight and blur. |
+| **Edit** | Split, trim, change clip speed, cut pauses, clean up voice and add music with fades. |
+| **Captions** | Speech recognition on your Mac, with SRT import and export. Bangla is not recognized, so type or import it. |
+| **Style** | Backgrounds, padding, corners, shadow, crop, logo and camera shapes. |
+| **Export** | MP4 in H.264 or HEVC, or a GIF of up to 60 seconds. |
 
 ## Use it
 
-1. Download `Macri.zip` from [Releases](../../releases/latest) and move Macri to your Applications folder.
-2. Open it. Apple has not notarized this version, so macOS shows a warning. Choose **Done**, then open System Settings, **Privacy & Security**, and choose **Open Anyway**.
-3. Follow the setup assistant. Only screen recording is required.
-4. Choose Screen, Window or Area in the bar at the bottom, then press **Record**.
-5. Press **Stop**. Check the zooms and press **Export**.
+You need macOS 15 or later. The app is built for Apple silicon and Intel, but has only been tested on Apple silicon so far.
 
-| Shortcut | Works in any app |
-|---|---|
-| `⌃⌥R` | Start or stop recording |
-| `⌃⌥P` | Pause or continue |
-| `⌃⌥D` | Draw on the screen |
-| `⌃⌥X` | Clear drawings |
+1. Get `Macri.zip` from [Releases](https://github.com/irfan0072/macri/releases) and move Macri to your Applications folder. If there is no release yet, [build it](#build-it).
+2. Open Macri and follow the setup assistant. Only screen recording is required.
+3. Choose what to record and press **Record**.
+4. Press **Stop**, check the zooms and press **Export**.
 
-In the editor, `Space` plays, `⌘B` splits, `⌫` deletes, and the arrow keys move one frame, or one second with Shift. Recordings are saved in `~/Movies/Macri`. Speech recognition has no Bangla, so type or import those captions.
+> [!IMPORTANT]
+> Apple has not notarized Macri yet, so macOS shows a warning the first time. Choose **Done**, then open System Settings, **Privacy & Security**, and choose **Open Anyway**. Only do this for a copy from this repository.
+
+### Shortcuts
+
+| While recording, in any app | | In the editor | |
+|:--|:--|:--|:--|
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>R</kbd> | Start or stop | <kbd>Space</kbd> | Play or pause |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>P</kbd> | Pause or continue | <kbd>⌘</kbd> <kbd>B</kbd> | Split |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>D</kbd> | Draw on the screen | <kbd>⌫</kbd> | Delete |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>X</kbd> | Clear drawings | <kbd>←</kbd> <kbd>→</kbd> | Move one frame, or one second with <kbd>⇧</kbd> |
+
+## Private by design
+
+Recording, editing, captions and export happen on your Mac. Macri has no analytics and uploads nothing. Recordings are saved in `~/Movies/Macri`.
+
+<details>
+<summary>What Macri saves, and what to check before you share</summary>
+
+<br>
+
+- **Project file.** It stores your edits, the path of the video, and the times and positions of clicks. Turn off click zoom to leave clicks out. Cursor smoothing also saves the path of the pointer.
+- **Shortcut display.** It is off by default and needs Input Monitoring. Only combinations with ⌘ or ⌃ are kept, never ordinary typing.
+- **Captions.** Speech recognition runs on your Mac. macOS may download a speech model from Apple.
+- **Blur.** It hides something in the exported video only. The original recording still shows it, so keep the original private and watch the whole export before you share it.
+- **Moving a project.** Keep the original video, camera and sound files together with the project file.
+
+</details>
 
 ## Build it
 
 You need Xcode 16 or later. Xcode 26 adds the glass design. There are no dependencies to install.
 
 ```sh
+git clone https://github.com/irfan0072/macri.git
+cd macri
 bash scripts/build.sh
 open dist/Macri.app
 ```
 
-Set `MACRI_ARCHS=arm64` for a faster build. The app is signed for local use only.
+Set `MACRI_ARCHS=arm64` for a faster build. Local builds are ad hoc signed, so macOS asks for permissions again after each rebuild.
 
-## Privacy
+Macri is written in Swift with SwiftUI, ScreenCaptureKit, AVFoundation and Core Image.
 
-Project JSON stores the source path, edit settings and click coordinates with timestamps. It references the original movie, overlay files and any separate camera recordings. Keep these files with the project. Enabling pointer smoothing saves sampled positions even if click zoom is off. Speech processing uses temporary local audio files and requires on-device recognition. Keep the original movie and associated layers beside the project when moving computers. The optional click sampler reads the left button during recording and saves positions within the capture bounds. It may miss brief clicks or include clicks over other windows. Turn it off to avoid collecting these positions. Shortcut display is off by default and needs Input Monitoring permission. It keeps only key combinations with ⌘ or ⌃ and never ordinary typing. Nothing is uploaded. Blur and masks affect the edited video only. Inspect the entire export before sharing and keep raw recordings private.
+<details>
+<summary>Tests</summary>
 
-## Test it
+<br>
 
-These scripts need a recent FFmpeg on PATH. Test files stay under .build.
+The tests need FFmpeg (`brew install ffmpeg`). Test files stay in `.build`.
 
 | Script | Checks |
-|---|---|
-| `scripts/features.sh` | Time mapping, rendered pixels, audio processing, editor, autosave and export. Runs four suites in parallel. |
-| `scripts/clicks.sh` | Real mouse and key events on the interface in a test window. |
-| `scripts/live.sh` | Screen capture of a test window. Modes are set in `MACRI_TEST_MODES`: 30, 60, pause, sleep, draw, faults, moving, area, 4k, disconnect. |
-| `scripts/test.sh` | Export regressions with synthetic media. |
-| `scripts/drift.sh` | Five-minute audio and video timing. |
-| `scripts/shots.sh` | Pictures of every screen for review. |
-| `scripts/hardware.sh` | Camera, microphone and speech on a real Mac. Needs permission prompts. |
+|:--|:--|
+| `scripts/features.sh` | Timing, rendered pixels, sound, editor, autosave and export |
+| `scripts/clicks.sh` | Real mouse and key events in a test window |
+| `scripts/test.sh` | Export with synthetic media |
+| `scripts/live.sh` | Screen capture of a test window. Set modes with `MACRI_TEST_MODES`: 30, 60, pause, sleep, draw, faults, moving, area, 4k, disconnect |
+| `scripts/drift.sh` | Five minutes of audio and video timing |
+| `scripts/hardware.sh` | Camera, microphone and speech on a real Mac |
+| `scripts/shots.sh` | Pictures of every screen for review |
 
-Before public release, verify on real Macs with and without permissions, multiple displays, Retina scaling, long takes, simultaneous microphone and system audio, 60 fps, HEVC, rotated imports, disk exhaustion and interrupted recording. Measure memory, energy, frame drops and audio drift. Test on both processor families before claiming support for both. The local build is ad hoc signed. For public distribution, set SIGN_IDENTITY to a Developer ID Application identity, build, notarize the ZIP with notarytool, staple the app, repackage and verify Gatekeeper on a clean Mac.
+[QA.md](QA.md) lists measured results and what has not been tested yet.
 
-See [QA.md](QA.md) for measured results, reproduction steps and release gates. The main track contains cuts from one source movie. A moving window can misalign the pointer. When signing credentials and release approval are available, scripts/release.sh builds, submits the app to Apple for notarization, staples and checks the signed artifact. It expects SIGN_IDENTITY and NOTARY_PROFILE.
+</details>
 
-## Website
+<details>
+<summary>Release, website and pictures</summary>
 
-The pages in `web/` are built with Python and no packages. Run `python3 web/build.py`, then `python3 -m http.server -d site`. The GitHub Pages workflow publishes them and fills in the address, canonical links and sitemap. Set `url` in `web/site.json` if you use your own domain. `scripts/pictures.sh` makes the product pictures again.
+<br>
+
+- **Release.** `scripts/release.sh` builds, notarizes, staples and checks the app. It needs `SIGN_IDENTITY` with a Developer ID and `NOTARY_PROFILE`. A version tag such as `v0.6.0` makes GitHub build an ad hoc signed draft release.
+- **Website.** Run `python3 web/build.py`, then `python3 -m http.server -d site`. The Website workflow publishes the pages to GitHub Pages. Set `url` in `web/site.json` for your own domain.
+- **Pictures.** `scripts/pictures.sh` makes the website pictures. `scripts/readme.sh` makes the ones on this page. The people and numbers in them are invented.
+
+</details>
 
 ## Contribute
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for the steps and a map of the code. Report security problems as described in [SECURITY.md](SECURITY.md).
+Bug reports, design ideas and code are welcome. Tests on Intel Macs, macOS 15 and several displays help the most. Start with [CONTRIBUTING.md](CONTRIBUTING.md), which also has a map of the code. For security problems, follow [SECURITY.md](SECURITY.md).
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE)
+Macri is source available under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, change and share it for noncommercial purposes.
