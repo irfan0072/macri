@@ -11,7 +11,7 @@ One Apple Silicon Mac, macOS 26.7.3. All captures used Macri's own test windows.
 | 1080p, target 60 | 361 frames in 6.32 s, about 57 fps, peak 58 MB. |
 | 4K, target 30 | 188 frames in 6.41 s, about 29 fps, peak 56 MB. |
 | `drift.sh`, five minutes | Median audio offset 20 ms, start-to-end change 0.19 ms, largest difference 25 ms. |
-| App size | 3.5 MB universal app, 1.6 MB ZIP. |
+| App size | 4.5 MB universal app, 3.9 MB disk image. |
 
 The interface redesign (recording bar, setup assistant, tours, library) was checked with `features.sh` (101 checks), `clicks.sh` (33 checks), `test.sh`, the pause and draw modes of `live.sh`, and pictures from `shots.sh`. In a packaged copy without permissions, the first launch, setup steps, library and the redirect from New recording to setup worked. With permissions granted, the packaged app was checked from the new bar: resuming setup after macOS reopened the app, the window picker, options, a 10.7 s full-screen take with microphone and camera, area selection, discard, the editor tour and the library. Macri's own controls did not appear in the take. Two layout flaws found there (an empty strip above the editor and a tour highlight that jumped) are fixed in the source and checked in a separate copy.
 

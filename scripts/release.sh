@@ -10,5 +10,9 @@ xcrun notarytool submit dist/Macri.zip --keychain-profile "$NOTARY_PROFILE" --wa
 xcrun stapler staple dist/Macri.app
 xcrun stapler validate dist/Macri.app
 spctl --assess --type execute --verbose dist/Macri.app
-ditto -c -k --keepParent dist/Macri.app "dist/Macri-$(uname -m)-notarized.zip"
-shasum -a 256 "dist/Macri-$(uname -m)-notarized.zip" > dist/CHECKSUMS
+ditto -c -k --keepParent dist/Macri.app dist/Macri.zip
+bash scripts/dmg.sh
+xcrun notarytool submit dist/Macri.dmg --keychain-profile "$NOTARY_PROFILE" --wait
+xcrun stapler staple dist/Macri.dmg
+xcrun stapler validate dist/Macri.dmg
+(cd dist && shasum -a 256 Macri.dmg Macri.zip > CHECKSUMS)

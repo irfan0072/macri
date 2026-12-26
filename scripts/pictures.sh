@@ -20,4 +20,6 @@ for n in editor library recorder setup draw; do
   cwebp -quiet -q 80 -resize 1000 0 "$d/$n.png" -o "web/static/$n-small.webp"
 done
 cp "$d/social.png" web/static/social.png
+"$chrome" --headless --disable-gpu --hide-scrollbars --user-data-dir="$d/chrome" --force-device-scale-factor=2 --window-size=660,500 --screenshot="$PWD/assets/dmg.png" "file://$PWD/assets/dmg.html" 2>/dev/null
+sips -s dpiWidth 144 -s dpiHeight 144 assets/dmg.png >/dev/null
 echo "$d"
