@@ -68,8 +68,11 @@ stage.querySelector('#clear').onclick = () => { takeOver(); strokes = []; paint(
 addEventListener('resize', paint)
 
 // Until someone tries it, a pointer shows what a click does.
-const small = matchMedia('(max-width: 820px)').matches
-const spots = small ? [[.82, .125], [.62, .6]] : [[.84, .16], [.63, .6]]
+const targets = [stage.querySelector('.bar i'), stage.querySelector('.chart u:nth-child(5)')]
+function spot(el) {
+  const r = stage.getBoundingClientRect(), t = el.getBoundingClientRect()
+  return [(t.left + t.width / 2 - r.left) / r.width, (t.top + t.height / 2 - r.top) / r.height]
+}
 let turn = 0, visible = false
 new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(stage)
 function move([x, y]) { pointer.style.translate = x * stage.clientWidth + 'px ' + y * stage.clientHeight + 'px' }
@@ -77,10 +80,10 @@ move([.5, .8])
 function show() {
   if (touched) return
   if (visible && !document.hidden) {
-    const spot = spots[turn++ % 2]
+    const at = spot(targets[turn++ % 2])
     pointer.style.opacity = 1
-    move(spot)
-    setTimeout(() => { if (!touched) { click(...spot); pointer.style.opacity = 0 } }, 1000)
+    move(at)
+    setTimeout(() => { if (!touched) { click(...at); pointer.style.opacity = 0 } }, 1000)
   }
   setTimeout(show, 5200)
 }

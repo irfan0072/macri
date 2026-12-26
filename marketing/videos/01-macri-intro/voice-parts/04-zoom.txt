@@ -1,0 +1,1 @@
+<emotion value="amazed"/> Now watch this. You click something small... and Macri zooms in for you! Move each zoom, resize it, or let it follow your cursor. Even the cursor can glide smoothly.

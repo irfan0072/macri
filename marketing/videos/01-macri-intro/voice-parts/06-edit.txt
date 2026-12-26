@@ -1,0 +1,1 @@
+<emotion value="confident"/> When you stop, the editor is ready. Split, trim, reorder, and change the speed of any clip. One click cuts the silent pauses. Another cleans up background noise. Turn your speech into captions, and import or export them as subtitles. Add music, fade it in and out, and show the shortcuts you press.

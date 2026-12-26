@@ -1,0 +1,199 @@
+{
+  "title": "Macri intro",
+  "brand": "macri",
+  "language": "en",
+  "sizes": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1080,
+      1920
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "emotion": "frustrated",
+      "visual": "A finished edit. The pointer presses Export and a payment page drops in. Rewind: the video exports, and a watermark stamps across it.",
+      "lines": [
+        {
+          "voice": "You record your screen. You spend an hour editing. It finally looks right.",
+          "caption": "You record your screen. You spend an hour editing. It finally looks right."
+        },
+        {
+          "voice": "You press export... and a payment page appears.",
+          "caption": "You press export... and a payment page appears."
+        },
+        {
+          "voice": "Or worse, a big watermark sits right across your video.",
+          "caption": "Or worse, a big watermark sits right across your video."
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "emotion": "confident",
+      "visual": "The payment page and the watermark fold away into the Macri logo. The coral dot lands last.",
+      "lines": [
+        {
+          "voice": "There is a better way. Meet Macri.",
+          "caption": "There is a better way. Meet Macri."
+        },
+        {
+          "voice": "It is a free screen recorder and video editor for Mac. No subscription, no watermark, and no account.",
+          "caption": "It is a free screen recorder and video editor for Mac. No subscription, no watermark, and no account."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "emotion": "enthusiastic",
+      "visual": "The recording bar slides up. Screen, Window and Area light up in turn, then Mic, Mac sound and Camera. The timer runs, pauses and continues. Shortcut keys appear.",
+      "lines": [
+        {
+          "voice": "It starts with one small bar. Choose your whole screen, a window, or just an area.",
+          "caption": "It starts with one small bar. Choose your whole screen, a window, or just an area."
+        },
+        {
+          "voice": "Add your microphone, your Mac's own sound, and your camera, each on its own track.",
+          "caption": "Add your microphone, your Mac's own sound, and your camera, each on its own track."
+        },
+        {
+          "voice": "Record in up to 4K, at up to 60 frames per second, and pause whenever you like.",
+          "caption": "Record in up to 4K, at up to 60 frames per second, and pause whenever you like."
+        },
+        {
+          "voice": "Keyboard shortcuts work in any app, and the bar never shows up in your video.",
+          "caption": "Keyboard shortcuts work in any app, and the bar never shows up in your video."
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "emotion": "amazed",
+      "visual": "The key moment. The pointer clicks a small button and the picture glides in. Blue zoom bars appear on the timeline; one is dragged longer.",
+      "lines": [
+        {
+          "voice": "Now watch this. You click something small... and Macri zooms in for you!",
+          "caption": "Now watch this. You click something small... and Macri zooms in for you!"
+        },
+        {
+          "voice": "Move each zoom, resize it, or let it follow your cursor. Even the cursor can glide smoothly.",
+          "caption": "Move each zoom, resize it, or let it follow your cursor. Even the cursor can glide smoothly."
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "emotion": "enthusiastic",
+      "visual": "Pen, highlighter, arrow, box and numbers land on the screen. A spotlight dims the rest, a blur covers an address. After Stop, an arrow is picked up and moved.",
+      "lines": [
+        {
+          "voice": "Want to point something out? Draw on your screen while you talk. Use a pen, a highlighter, arrows, shapes, and step numbers.",
+          "caption": "Want to point something out? Draw on your screen while you talk. Use a pen, a highlighter, arrows, shapes, and step numbers."
+        },
+        {
+          "voice": "Put a spotlight on what matters, and blur what should stay private.",
+          "caption": "Put a spotlight on what matters, and blur what should stay private."
+        },
+        {
+          "voice": "And after you stop, you can still change every drawing.",
+          "caption": "And after you stop, you can still change every drawing."
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "emotion": "confident",
+      "visual": "The editor. A clip splits, trims, moves and speeds up. Silent gaps close. The noisy waveform calms. Captions, music and key badges appear.",
+      "lines": [
+        {
+          "voice": "When you stop, the editor is ready. Split, trim, reorder, and change the speed of any clip.",
+          "caption": "When you stop, the editor is ready. Split, trim, reorder, and change the speed of any clip."
+        },
+        {
+          "voice": "One click cuts the silent pauses. Another cleans up background noise.",
+          "caption": "One click cuts the silent pauses. Another cleans up background noise."
+        },
+        {
+          "voice": "Turn your speech into captions, and import or export them as subtitles.",
+          "caption": "Turn your speech into captions, and import or export them as subtitles."
+        },
+        {
+          "voice": "Add music, fade it in and out, and show the shortcuts you press.",
+          "caption": "Add music, fade it in and out, and show the shortcuts you press."
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "emotion": "happy",
+      "visual": "One recording changes its look five times: background, corners, shadow, crop, logo. The camera picture glides to a new corner.",
+      "lines": [
+        {
+          "voice": "Then make it yours. Pick a background, round the corners, add a shadow, crop the frame, or place your logo.",
+          "caption": "Then make it yours. Pick a background, round the corners, add a shadow, crop the frame, or place your logo."
+        },
+        {
+          "voice": "Your camera can sit wherever you like.",
+          "caption": "Your camera can sit wherever you like."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "emotion": "content",
+      "visual": "The export window. MP4 and GIF. The same Export button as in the hook, but this time the clean video simply arrives. It joins a library of videos.",
+      "lines": [
+        {
+          "voice": "Now press export. Get an MP4 in up to 4K, or a GIF for a quick message.",
+          "caption": "Now press export. Get an MP4 in up to 4K, or a GIF for a quick message."
+        },
+        {
+          "voice": "No payment page. No watermark. Just your video.",
+          "caption": "No payment page. No watermark. Just your video."
+        },
+        {
+          "voice": "Your edits save as you work, and every recording waits in one library.",
+          "caption": "Your edits save as you work, and every recording waits in one library."
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "emotion": "calm",
+      "visual": "Dark, quiet scene. The Mac closes a soft circle around the recordings. The GitHub page of the project appears.",
+      "lines": [
+        {
+          "voice": "And it all stays on your Mac. Macri uploads nothing, and never tracks you.",
+          "caption": "And it all stays on your Mac. Macri uploads nothing, and never tracks you."
+        },
+        {
+          "voice": "The source code is public on GitHub, so anyone can check.",
+          "caption": "The source code is public on GitHub, so anyone can check."
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "emotion": "enthusiastic",
+      "visual": "The setup assistant, then the logo, the address macri.itflor.com and Download for Mac. Small print: Free for noncommercial use. macOS 15 or later.",
+      "lines": [
+        {
+          "voice": "Macri is free for personal use, on macOS 15 or later. A setup assistant helps you get started.",
+          "caption": "Macri is free for personal use, on macOS 15 or later. A setup assistant helps you get started."
+        },
+        {
+          "voice": "Download it today, at macri dot I T flor dot com.",
+          "caption": "Download it today, at macri.itflor.com"
+        },
+        {
+          "voice": "You press record. Macri takes care of the zoom!",
+          "caption": "You press record. Macri takes care of the zoom!"
+        }
+      ]
+    }
+  ]
+}
