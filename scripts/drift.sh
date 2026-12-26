@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 mkdir -p .build
 d=$(mktemp -d "$PWD/.build/drift.XXXXXX")
 echo "$d"
-swiftc -Osize -swift-version 5 -D MACRU_QA -module-cache-path .build/cache -target "$(uname -m)-apple-macos15" -suppress-warnings Sources/Macru/{Marks,Sound,Layers,Render,Recorder,Take}.swift scripts/Drift.swift -o "$d/drift"
+swiftc -Osize -swift-version 5 -D MACRI_QA -module-cache-path .build/cache -target "$(uname -m)-apple-macos15" -suppress-warnings Sources/Macri/{Marks,Sound,Layers,Render,Recorder,Take}.swift scripts/Drift.swift -o "$d/drift"
 python3 - "$d" <<'PY'
 import math,wave,struct,sys
 samples=bytearray(300*48000*2)

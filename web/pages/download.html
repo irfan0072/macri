@@ -1,0 +1,16 @@
+name: Download
+title: Download Macri: Free Screen Recorder for macOS
+description: Download the free Macri screen recorder for Mac. Works on Apple silicon and Intel with macOS 15 or later. Installation steps and file checksum included.
+---
+<section class="page"><h1>Download Macri for Mac</h1><p class="lead">Version {{version}} for Apple silicon and Intel. A {{size}} download, free under the PolyForm Noncommercial License 1.0.0.</p>
+<div class="row"><a class="button" href="{{file}}">Download Macri.zip</a>{{#github}}<a class="button plain" href="{{github}}/releases">All versions</a>{{/github}}</div></section>
+<section class="block split"><div><h2>Install it</h2><p>The first start takes a minute or two, because macOS asks for your approval.</p></div>
+<ol class="steps">
+<li><p>Open the ZIP file and drag Macri into your Applications folder.</p></li>
+<li><p>Open Macri. macOS says it cannot check the app. Choose Done.</p></li>
+<li><p>Open System Settings, then Privacy &amp; Security. Scroll down and choose Open Anyway next to Macri.</p></li>
+<li><p>Follow the setup assistant. It shows how to allow screen recording and, if you like, your microphone and camera.</p></li>
+</ol></section>
+<section class="block"><h2>Why does macOS show a warning?</h2><p class="lead">Apple has not notarized this version, so macOS cannot confirm who made it. Only continue if you downloaded Macri from this website or its GitHub releases. You can also build the app from its source code.</p></section>
+<section class="block"><h2>What you need</h2><ul class="facts"><li><h3>macOS 15 or later</h3><p>Sequoia, Tahoe or newer.</p></li><li><h3>Apple silicon or Intel</h3><p>The app contains versions for Apple silicon and Intel. So far it has been tested on Apple silicon only.</p></li><li><h3>Free disk space</h3><p>Recordings are saved in Movies, in a folder named Macri.</p></li></ul></section>
+<section class="block"><h2>Check the file</h2><p class="lead">Run this in Terminal and compare the result with the CHECKSUMS file of the release.</p><pre><code>shasum -a 256 ~/Downloads/Macri.zip</code></pre></section>

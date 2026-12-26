@@ -1,5 +1,6 @@
 .build/
 dist/
+site/
 .DS_Store
 .swiftpm/
-site/Macru-source.zip
+__pycache__/

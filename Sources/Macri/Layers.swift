@@ -186,7 +186,7 @@ final class LayerInstruction: NSObject, AVVideoCompositionInstructionProtocol, @
 }
 final class LayerCompositor: NSObject, AVVideoCompositing {
   private let context = CIContext(options: [.cacheIntermediates: false])
-  private let queue = DispatchQueue(label: "org.macru.render")
+  private let queue = DispatchQueue(label: "org.macri.render")
   var sourcePixelBufferAttributes: [String: any Sendable]? {
     [
       kCVPixelBufferPixelFormatTypeKey as String: [

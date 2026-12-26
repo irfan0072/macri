@@ -19,7 +19,7 @@ final class FaceCamera: NSObject, AVCaptureFileOutputRecordingDelegate, @uncheck
     ).devices
   }
   private let output = AVCaptureMovieFileOutput()
-  private let queue = DispatchQueue(label: "org.macru.camera")
+  private let queue = DispatchQueue(label: "org.macri.camera")
   private var completion: CheckedContinuation<URL?, Never>?
   private var result: URL?
   private var finished = false
@@ -137,7 +137,7 @@ func joinTakes(_ files: [URL]) async throws -> URL {
       }
     }
     guard source.count == tracks.count else {
-      throw Problem("Audio tracks changed. Original segments are available in Movies/Macru.")
+      throw Problem("Audio tracks changed. Original segments are available in Movies/Macri.")
     }
     for (dst, src) in zip(tracks, source) {
       let range = try await src.load(.timeRange)
@@ -191,7 +191,7 @@ func checkpoint(
     }
     edit.name = "Recording " + Date().formatted(
       .dateTime.day().month(.abbreviated).hour().minute())
-    let sidecar = file.deletingPathExtension().appendingPathExtension("macru")
+    let sidecar = file.deletingPathExtension().appendingPathExtension("macri")
     try JSONEncoder().encode(edit).write(to: sidecar, options: .atomic)
   }.value
 }

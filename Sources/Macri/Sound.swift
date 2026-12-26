@@ -288,7 +288,7 @@ func inputLatency(_ uid: String) -> Double {
 final class Mic: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
   let url: URL
   private let session = AVCaptureSession()
-  private let queue = DispatchQueue(label: "org.macru.mic")
+  private let queue = DispatchQueue(label: "org.macri.mic")
   private var writer: AVAssetWriter?
   private var input: AVAssetWriterInput?
   private var done = false

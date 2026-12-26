@@ -76,14 +76,14 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
   @Published var delay = 3
   @Published var area: CGRect?
   @Published var error: String?
-  #if MACRU_QA
+  #if MACRI_QA
     var includeTestAudio = false
     var testSpace: Int?
     var refuseMic = false
     var testBounds: CGRect { frame }
     var areaTestWindow: SCWindow?
   #endif
-  var directory = URL.moviesDirectory.appending(path: "Macru")
+  var directory = URL.moviesDirectory.appending(path: "Macri")
   var done: ((URL, [Focus]) -> Void)?
   private var stream: SCStream?
   private var output: SCRecordingOutput?
@@ -123,7 +123,7 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
     keys.append(KeyPress(t: now, text: text))
   }
   private func availableSpace(_ url: URL) throws -> Int? {
-    #if MACRU_QA
+    #if MACRI_QA
       if let testSpace { return testSpace }
     #endif
     return try url.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity
@@ -159,7 +159,7 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
       source = ""
       area = nil
       self.error =
-        "Allow Screen & System Audio Recording in System Settings → Privacy & Security, then reopen Macru. \(error.localizedDescription)"
+        "Allow Screen & System Audio Recording in System Settings → Privacy & Security, then reopen Macri. \(error.localizedDescription)"
     }
   }
   /// Bounds of a window and of everything Stage Manager draws, in global top-left coordinates.
@@ -190,7 +190,7 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
     NSWorkspace.shared.openApplication(at: url, configuration: options)
   }
   /// Raises every window, including one Stage Manager dropped from its side strip.
-  /// macOS only allows this from the active app, so Macru steps forward first.
+  /// macOS only allows this from the active app, so Macri steps forward first.
   @MainActor private func raiseAll(_ app: NSRunningApplication) async throws {
     let me = NSApplication.shared
     if !me.isActive { open(.current) }
@@ -248,7 +248,7 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
     phase = "Preparing"
     do {
       if mic {
-        #if MACRU_QA
+        #if MACRI_QA
           if refuseMic { throw Problem("Allow microphone access or turn off the microphone.") }
         #endif
         guard await AVCaptureDevice.requestAccess(for: .audio) else {
@@ -259,13 +259,13 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
       let filter: SCContentFilter
       let config = SCStreamConfiguration()
       if let d = display {
-        #if MACRU_QA
+        #if MACRI_QA
           guard let isolated = areaTestWindow else {
             throw Problem("Test captures require a fixture.")
           }
           filter = SCContentFilter(display: d, including: [isolated])
         #else
-          // Include hidden windows so Macru is always found and its controls stay out of the video.
+          // Include hidden windows so Macri is always found and its controls stay out of the video.
           let content = try await SCShareableContent.excludingDesktopWindows(
             true, onScreenWindowsOnly: false)
           filter = SCContentFilter(
@@ -295,7 +295,7 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
       config.showsCursor = pointer && !smooth
       config.capturesAudio = audio
       config.excludesCurrentProcessAudio = true
-      #if MACRU_QA
+      #if MACRI_QA
         config.excludesCurrentProcessAudio = !includeTestAudio
       #endif
       // Narration always gets its own file so it stays editable.
@@ -477,7 +477,7 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
         ["Pausing", "Saving"].contains(self.phase)
       else { return }
       self.reset()
-      self.error = "Recording could not finish. Check the original segments in Movies/Macru."
+      self.error = "Recording could not finish. Check the original segments in Movies/Macri."
     }
     timer?.invalidate()
     do { try await capture.stopCapture() } catch {
@@ -572,14 +572,14 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
   }
   @MainActor private func complete() async {
     if discarding {
-      let all = files.flatMap { [$0, $0.deletingPathExtension().appendingPathExtension("macru")] }
+      let all = files.flatMap { [$0, $0.deletingPathExtension().appendingPathExtension("macri")] }
         + recordedLayers.map { URL(fileURLWithPath: $0.path) }
       files = []
       recordedLayers = []
       reset()
       // The Trash keeps an accidental discard recoverable.
       for file in all where FileManager.default.fileExists(atPath: file.path) {
-        #if MACRU_QA
+        #if MACRI_QA
           try? FileManager.default.removeItem(at: file)
         #else
           try? FileManager.default.trashItem(at: file, resultingItemURL: nil)
@@ -598,7 +598,7 @@ class Recorder: NSObject, ObservableObject, SCRecordingOutputDelegate, SCStreamD
           // The joined project replaces the per-segment recovery projects. Movies stay on disk.
           for part in files {
             try? FileManager.default.removeItem(
-              at: part.deletingPathExtension().appendingPathExtension("macru"))
+              at: part.deletingPathExtension().appendingPathExtension("macri"))
           }
         } catch {
           self.error =

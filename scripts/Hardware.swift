@@ -7,7 +7,7 @@ import Speech
   static let root = Bundle.main.bundleURL.deletingLastPathComponent()
   static let logFile = root.appending(path: "results.txt")
   static var lines = [String]()
-  static let label = NSTextField(labelWithString: "Macru device test")
+  static let label = NSTextField(labelWithString: "Macri device test")
   static var stage = "Preparing"
   static var files: URL { root.appending(path: "private-media") }
   static func note(_ line: String) {
@@ -22,7 +22,7 @@ import Speech
       let win = NSWindow(
         contentRect: NSRect(x: 0, y: 0, width: 840, height: 260), styleMask: [.titled],
         backing: .buffered, defer: false)
-      win.title = "Macru QA • Local recording test"
+      win.title = "Macri QA • Local recording test"
       win.center()
       label.frame = NSRect(x: 24, y: 32, width: 792, height: 180)
       label.font = .monospacedSystemFont(ofSize: 17, weight: .medium)
@@ -34,7 +34,7 @@ import Speech
       let timer = Timer.scheduledTimer(withTimeInterval: 1 / 30, repeats: true) { _ in
         MainActor.assumeIsolated {
           label.stringValue =
-            "Macru hardware verification   " + clockText(CACurrentMediaTime() - start) + "\n"
+            "Macri hardware verification   " + clockText(CACurrentMediaTime() - start) + "\n"
             + stage + "\nTest recordings stay local and are removed on completion."
         }
       }

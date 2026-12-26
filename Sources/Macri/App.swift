@@ -2,7 +2,7 @@ import AVKit
 import SwiftUI
 
 extension Notification.Name {
-  static let tour = Notification.Name("org.macru.tour")
+  static let tour = Notification.Name("org.macri.tour")
 }
 struct ExportSheet: View {
   @ObservedObject var ed: Editor
@@ -245,7 +245,7 @@ struct Workspace: View {
     .frame(minWidth: 980, minHeight: 660).background(Theme.back).tint(accent)
     .preferredColorScheme(.dark)
     .alert(
-      "Macru",
+      "Macri",
       isPresented: Binding(
         get: { ed.error != nil || (rec.error != nil && !rec.busy && !quiet()) },
         set: {
@@ -305,7 +305,7 @@ struct Workspace: View {
     recorder.restore()
     hud = Hud(recorder)
     recorder.done = { [self] file, points in
-      let sidecar = file.deletingPathExtension().appendingPathExtension("macru")
+      let sidecar = file.deletingPathExtension().appendingPathExtension("macri")
       if FileManager.default.fileExists(atPath: sidecar.path) {
         editor.load(sidecar)
       } else {
@@ -426,9 +426,9 @@ struct Workspace: View {
   func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
     if recorder.busy || editor.progress != nil {
       let alert = NSAlert()
-      alert.messageText = "Macru is still working"
+      alert.messageText = "Macri is still working"
       alert.informativeText = "Stop the recording or finish the export before quitting."
-      alert.addButton(withTitle: "Return to Macru")
+      alert.addButton(withTitle: "Return to Macri")
       alert.runModal()
       return .terminateCancel
     }
@@ -455,7 +455,7 @@ struct MenuBar: View {
       Button("Your videos") { life.show() }
       Button("Set up permissions…") { life.setup.show(.extras) }
       Divider()
-      Button("Quit Macru") { NSApp.terminate(nil) }
+      Button("Quit Macri") { NSApp.terminate(nil) }
     }
   }
 }
@@ -469,11 +469,11 @@ struct MenuLabel: View {
     if rec.busy { ClockText(meter: rec.meter) }
   }
 }
-#if !MACRU_QA
-  @main struct Macru: App {
+#if !MACRI_QA
+  @main struct Macri: App {
     @NSApplicationDelegateAdaptor(Lifecycle.self) private var life
     var body: some Scene {
-      Window("Macru", id: "main") {
+      Window("Macri", id: "main") {
         Workspace(
           rec: life.recorder, ed: life.editor, library: life.library,
           record: { life.newRecording() }, quiet: { life.launcher.visible })

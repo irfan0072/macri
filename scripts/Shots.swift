@@ -11,6 +11,9 @@ import SwiftUI
     Task { @MainActor in
       let dir = URL(fileURLWithPath: CommandLine.arguments[1])
       let movie = URL(fileURLWithPath: CommandLine.arguments[2])
+      // With a third argument the script makes the pictures for the website and README.
+      let site = CommandLine.arguments.count > 3
+      app.applicationIconImage = NSImage(contentsOf: URL(fileURLWithPath: "assets/icon.svg"))
       @MainActor func shot<V: View>(_ name: String, _ size: CGSize, _ view: V, wait: Double = 1) async {
         let win = NSWindow(
           contentRect: CGRect(origin: CGPoint(x: -4000, y: 100), size: size), styleMask: [.titled],
@@ -42,8 +45,10 @@ import SwiftUI
           rootView: ZStack {
             LinearGradient(
               colors: [.orange, .teal, .indigo], startPoint: .topLeading, endPoint: .bottomTrailing)
-            Text("Some document text behind the glass\nMore text to check that labels stay readable")
+            if !site {
+              Text("Some document text behind the glass\nMore text to check that labels stay readable")
               .font(.system(size: 34)).foregroundStyle(.white).frame(maxHeight: .infinity, alignment: .bottom)
+            }
             view.frame(width: size.width, height: size.height)
           })
         win.orderFrontRegardless()
@@ -67,15 +72,52 @@ import SwiftUI
       let rec = Recorder()
       let ed = Editor()
       let store = dir.appending(path: "library")
-      for (i, n) in ["Product demo", "Bug report", "নতুন ফিচার", "Onboarding walkthrough"].enumerated() {
+      let names = ["Product demo", "Bug report", site ? "Release notes" : "নতুন ফিচার", "Onboarding walkthrough"]
+      for (i, n) in names.enumerated() {
         var p = Project(path: movie.path, clips: [Span(start: 0, end: 8 - Double(i))])
         p.name = n
-        try! Editor.write(p, to: store.appending(path: "\(i).macru"))
+        try! Editor.write(p, to: store.appending(path: "\(i).macri"))
       }
       let lib = Library(folders: [store])
       let size = CGSize(width: 1240, height: 820)
+      if site {
+        let face = CommandLine.arguments[3]
+        ed.load(store.appending(path: "0.macri"))
+        ed.edit { p in
+          p.points = [Focus(t: 2, x: 0.75, y: 0.3), Focus(t: 5.4, x: 0.4, y: 0.7)]
+          p.zooms = autoZooms(p.points)
+          p.captions = [
+            Caption(text: "Open the report", start: 0.6, end: 2.6),
+            Caption(text: "and share it with your team", start: 3, end: 5.4),
+          ]
+          p.layers = [
+            Layer(path: face, video: true, length: 8), Layer(path: movie.path, video: false, length: 8),
+          ]
+          p.marks = [
+            Mark(
+              kind: .arrow, points: [Focus(t: 0, x: 0.5, y: 0.44), Focus(t: 0, x: 0.735, y: 0.2)],
+              start: 0, end: 3)
+          ]
+        }
+        await live("editor", size, Workspace(rec: rec, ed: ed, library: lib), wait: 2.5)
+        ed.close()
+        await live("library", size, Workspace(rec: rec, ed: ed, library: lib), wait: 1.5)
+        rec.mic = true
+        rec.webcam = true
+        let model = Launcher(rec)
+        model.target = .screen
+        await live("recorder", Launcher.size, LauncherView(model: model, rec: rec))
+        let setup = Setup()
+        setup.step = .screen
+        await live("setup", CGSize(width: 620, height: 560), SetupView(setup: setup))
+        rec.phase = "Recording"
+        rec.elapsed = 83
+        rec.drawing = true
+        await live("draw", CGSize(width: 860, height: 180), ControlBar(rec: rec, pen: Pen()))
+        exit(0)
+      }
       await shot("home", size, Workspace(rec: rec, ed: ed, library: lib), wait: 2.5)
-      ed.load(store.appending(path: "0.macru"))
+      ed.load(store.appending(path: "0.macri"))
       ed.edit { p in
         p.points = [Focus(t: 1, x: 0.3, y: 0.3), Focus(t: 2, x: 0.8, y: 0.7)]
         p.zooms = autoZooms(p.points)

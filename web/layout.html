@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{head}}
+<meta name="theme-color" content="#110d22">
+<link rel="icon" href="{{root}}static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{root}}static/touch.png">
+<link rel="stylesheet" href="{{root}}static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="brand" href="{{root}}"><img src="{{root}}static/icon.svg" width="34" height="34" alt="">Macri</a>
+<nav aria-label="Main">{{nav}}{{#github}}<a href="{{github}}">GitHub</a>{{/github}}</nav>
+<a class="button small" href="{{download}}">Download</a>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer>
+<div class="brand"><img src="{{root}}static/icon.svg" width="28" height="28" alt="">Macri</div>
+<nav aria-label="Product"><b>Product</b><a href="{{root}}features/">Features</a><a href="{{root}}download/">Download</a><a href="{{root}}compare/">Compare</a><a href="{{root}}changelog/">Changelog</a></nav>
+<nav aria-label="Learn"><b>Learn</b><a href="{{root}}guides/record-screen-on-mac/">Record your screen</a><a href="{{root}}guides/record-mac-screen-with-audio/">Record with audio</a><a href="{{root}}guides/zoom-in-screen-recording/">Zoom in on clicks</a><a href="{{root}}guides/screen-recording-to-gif/">Make a GIF</a></nav>
+<nav aria-label="Project"><b>Project</b><a href="{{root}}about/">About and contributing</a><a href="{{root}}support/">Support</a><a href="{{root}}faq/">FAQ</a><a href="{{root}}privacy/">Privacy</a></nav>
+<p>PolyForm Noncommercial License 1.0.0. Mac and macOS are trademarks of Apple Inc. Macri is not affiliated with Apple.</p>
+</footer>
+</body>
+</html>
