@@ -1,0 +1,1 @@
+<emotion value="frustrated"/> You record your screen. You spend an hour editing. It finally looks right. You press export... and a payment page appears. Or worse, a big watermark sits right across your video.

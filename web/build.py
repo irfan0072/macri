@@ -125,6 +125,7 @@ if out.exists():
 shutil.copytree(web / "static", out / "static")
 shutil.copy(web / "style.css", out / "static")
 shutil.copy(web / "stage.js", out / "static")
+shutil.copy(root / "assets/face.svg", out / "static")
 icon = (root / "assets/icon.svg").read_text().replace('viewBox="0 0 1024 1024" width="1024" height="1024"', 'viewBox="100 100 824 824"')
 (out / "static/icon.svg").write_text(icon)
 layout = (web / "layout.html").read_text()

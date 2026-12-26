@@ -1,0 +1,1 @@
+<emotion value="calm"/> And it all stays on your Mac. Macri uploads nothing, and never tracks you. The source code is public on GitHub, so anyone can check.

@@ -1,0 +1,19 @@
+<emotion value="frustrated"/> You record your screen. You spend an hour editing. It finally looks right. You press export... and a payment page appears. Or worse, a big watermark sits right across your video.
+
+<emotion value="confident"/> There is a better way. Meet Macri. It is a free screen recorder and video editor for Mac. No subscription, no watermark, and no account.
+
+<emotion value="enthusiastic"/> It starts with one small bar. Choose your whole screen, a window, or just an area. Add your microphone, your Mac's own sound, and your camera, each on its own track. Record in up to 4K, at up to 60 frames per second, and pause whenever you like. Keyboard shortcuts work in any app, and the bar never shows up in your video.
+
+<emotion value="amazed"/> Now watch this. You click something small... and Macri zooms in for you! Move each zoom, resize it, or let it follow your cursor. Even the cursor can glide smoothly.
+
+<emotion value="enthusiastic"/> Want to point something out? Draw on your screen while you talk. Use a pen, a highlighter, arrows, shapes, and step numbers. Put a spotlight on what matters, and blur what should stay private. And after you stop, you can still change every drawing.
+
+<emotion value="confident"/> When you stop, the editor is ready. Split, trim, reorder, and change the speed of any clip. One click cuts the silent pauses. Another cleans up background noise. Turn your speech into captions, and import or export them as subtitles. Add music, fade it in and out, and show the shortcuts you press.
+
+<emotion value="happy"/> Then make it yours. Pick a background, round the corners, add a shadow, crop the frame, or place your logo. Your camera can sit wherever you like.
+
+<emotion value="content"/> Now press export. Get an MP4 in up to 4K, or a GIF for a quick message. No payment page. No watermark. Just your video. Your edits save as you work, and every recording waits in one library.
+
+<emotion value="calm"/> And it all stays on your Mac. Macri uploads nothing, and never tracks you. The source code is public on GitHub, so anyone can check.
+
+<emotion value="enthusiastic"/> Macri is free for personal use, on macOS 15 or later. A setup assistant helps you get started. Download it today, at macri dot I T flor dot com. You press record. Macri takes care of the zoom!
