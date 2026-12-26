@@ -50,7 +50,7 @@ def graph(page, titles):
     if url:
         app |= {"url": url + "/", "image": url + "/static/icon.png", "screenshot": url + "/static/editor.webp"}
     if github:
-        app |= {"downloadUrl": github + "/releases/latest/download/Macri.zip", "sameAs": github}
+        app |= {"downloadUrl": github + "/releases/latest/download/Macri.dmg", "sameAs": github}
     items = []
     if not page["slug"]:
         site = {"@type": "WebSite", "name": name}
@@ -102,8 +102,8 @@ def render(page, titles, layout):
     text = layout.replace("{{head}}", "\n".join(head)).replace("{{nav}}", links).replace("{{body}}", body).replace("{{cta}}", cta)
     text = conditions(text)
     text = re.sub(r"{{picture (.*?)}}", picture, text)
-    zipfile = github + "/releases/latest/download/Macri.zip" if github else "{{root}}downloads/Macri.zip"
-    for k, v in {"file": zipfile, "download": download, "github": github, "version": version, "size": size, "checksum": checksum, "root": base}.items():
+    file = github + "/releases/latest/download/Macri.dmg" if github else "{{root}}downloads/Macri.dmg"
+    for k, v in {"file": file, "download": download, "github": github, "version": version, "size": size, "checksum": checksum, "root": base}.items():
         text = text.replace("{{" + k + "}}", v)
     left = re.findall(r"{{.*?}}", text)
     if left:
@@ -111,8 +111,8 @@ def render(page, titles, layout):
     return text
 
 
-archive, sums = root / "dist/Macri.zip", root / "dist/CHECKSUMS"
-size = f"{archive.stat().st_size / 1e6:.1f} MB" if archive.exists() else "under 3 MB"
+archive, sums = root / "dist/Macri.dmg", root / "dist/CHECKSUMS"
+size = f"{archive.stat().st_size / 1e6:.1f} MB" if archive.exists() else "under 5 MB"
 checksum = sums.read_text().split()[0] if sums.exists() else ""
 pages = [read(p) for p in sorted((web / "pages").rglob("*.html"))]
 titles = {p["slug"]: p.get("name", p["title"]) for p in pages}

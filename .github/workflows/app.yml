@@ -13,11 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/build.sh
-      - run: cd dist && shasum -a 256 Macri.zip > CHECKSUMS
+      - run: bash scripts/dmg.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Macri
           path: |
+            dist/Macri.dmg
             dist/Macri.zip
             dist/CHECKSUMS
   release:
@@ -31,7 +32,7 @@ jobs:
         with:
           name: Macri
           path: dist
-      - run: gh release create "$GITHUB_REF_NAME" dist/Macri.zip dist/CHECKSUMS --draft --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" dist/Macri.dmg dist/Macri.zip dist/CHECKSUMS --draft --generate-notes
         env:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}

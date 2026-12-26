@@ -82,7 +82,7 @@ Choose the screen, a window or an area. Turn on your microphone, Mac sound and c
 
 You need macOS 15 or later. The app is built for Apple silicon and Intel, but has only been tested on Apple silicon so far.
 
-1. Get `Macri.zip` from [Releases](https://github.com/irfan0072/macri/releases) and move Macri to your Applications folder. If there is no release yet, [build it](#build-it).
+1. Get `Macri.dmg` from [Releases](https://github.com/irfan0072/macri/releases), open it and drag Macri onto the Applications folder. If there is no release yet, [build it](#build-it).
 2. Open Macri and follow the setup assistant. Only screen recording is required.
 3. Choose what to record and press **Record**.
 4. Press **Stop**, check the zooms and press **Export**.
@@ -157,6 +157,7 @@ The tests need FFmpeg (`brew install ffmpeg`). Test files stay in `.build`.
 
 <br>
 
+- **Disk image.** Run `scripts/build.sh`, then `scripts/dmg.sh`, to make `dist/Macri.dmg`.
 - **Release.** `scripts/release.sh` builds, notarizes, staples and checks the app. It needs `SIGN_IDENTITY` with a Developer ID and `NOTARY_PROFILE`. A version tag such as `v0.6.0` makes GitHub build an ad hoc signed draft release.
 - **Website.** Run `python3 web/build.py`, then `python3 -m http.server -d site`. The Website workflow publishes the pages to GitHub Pages. Set `url` in `web/site.json` for your own domain.
 - **Pictures.** `scripts/pictures.sh` makes the website pictures. `scripts/readme.sh` makes the ones on this page. The people and numbers in them are invented.
