@@ -1,10 +1,8 @@
-## Change
+What changes for the person using Macri?
 
-What problem does this solve? Link the relevant issue and describe the user-visible result.
+How did you test it? List the scripts you ran and your macOS version.
 
-## Verification
-
-List commands, macOS version, results and checks you could not run.
+Add a picture if the interface changed.
 
 ## Privacy and licensing
 

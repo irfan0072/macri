@@ -163,7 +163,7 @@ func close(_ a: [Int], _ b: [Int], _ e: Int = 22) -> Bool { zip(a, b).allSatisfy
       [15, 35, 2, 7].allSatisfy { chord([.control, .option], code: $0, characters: "r") == nil }
         && chord([.control, .option], code: 0, characters: "a") == "⌃ ⌥ A"
         && chord([.command, .option], code: 2, characters: "d") == "⌥ ⌘ D",
-      "Macru's own shortcuts stay out of the video")
+      "Macri's own shortcuts stay out of the video")
     let room = CGSize(width: 980, height: 660)
     let card = CGSize(width: 340, height: 170)
     let holes = [
@@ -436,7 +436,7 @@ func close(_ a: [Int], _ b: [Int], _ e: Int = 22) -> Bool { zip(a, b).allSatisfy
   }
 
   @MainActor static func editor(_ path: String, _ dir: URL) async throws {
-    let file = dir.appending(path: "Edit.macru")
+    let file = dir.appending(path: "Edit.macri")
     var start = Project(path: path, clips: [Span(start: 0, end: 6)])
     start.name = "Test"
     try Editor.write(start, to: file)
@@ -541,21 +541,21 @@ func close(_ a: [Int], _ b: [Int], _ e: Int = 22) -> Bool { zip(a, b).allSatisfy
     let leftovers = try FileManager.default.contentsOfDirectory(atPath: dir.path).filter { $0.hasPrefix(".") && $0.count > 30 }
     check(!FileManager.default.fileExists(atPath: stop.path) && leftovers.isEmpty && e.error == nil && e.progress == nil, "cancelled export leaves nothing", "\(leftovers) \(e.error ?? "")")
 
-    let missing = dir.appending(path: "Missing.macru")
+    let missing = dir.appending(path: "Missing.macri")
     try Editor.write(Project(path: "/none/x.mp4", clips: [Span(start: 0, end: 1)]), to: missing)
     e.load(missing)
     check(e.error?.contains("missing") == true && e.project?.name == "Test", "missing movie keeps the open edit")
     e.error = nil
-    try Data("junk".utf8).write(to: dir.appending(path: "junk.macru"))
-    e.load(dir.appending(path: "junk.macru"))
+    try Data("junk".utf8).write(to: dir.appending(path: "junk.macri"))
+    e.load(dir.appending(path: "junk.macri"))
     check(e.error != nil && e.project != nil, "damaged project is reported")
     e.close()
     check(e.project == nil, "close")
 
     let items = Library.scan([dir])
-    check(items.contains { $0.name == "Test" } && !items.contains { $0.url.lastPathComponent == "Missing.macru" }, "library lists valid projects")
+    check(items.contains { $0.name == "Test" } && !items.contains { $0.url.lastPathComponent == "Missing.macri" }, "library lists valid projects")
     let r = Recorder()
-    let d = UserDefaults(suiteName: "org.macru.test")!
+    let d = UserDefaults(suiteName: "org.macri.test")!
     r.fps = 30
     r.cap = 3840
     r.mic = true
@@ -566,6 +566,6 @@ func close(_ a: [Int], _ b: [Int], _ e: Int = 22) -> Bool { zip(a, b).allSatisfy
     d.set(["fps": 7, "cap": -1, "delay": 99], forKey: "recorder")
     s.restore(d)
     check(s.fps == 60 && s.cap == 2560 && s.delay == 3, "bad saved options fall back")
-    d.removePersistentDomain(forName: "org.macru.test")
+    d.removePersistentDomain(forName: "org.macri.test")
   }
 }

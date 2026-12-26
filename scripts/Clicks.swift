@@ -36,7 +36,7 @@ final class Host<V: View>: NSHostingView<V> {
     let dir = URL(fileURLWithPath: CommandLine.arguments[1])
     UserDefaults.standard.register(defaults: ["tour.editor": true])
     let movie = CommandLine.arguments[2]
-    let file = dir.appending(path: "clicks.macru")
+    let file = dir.appending(path: "clicks.macri")
     var p = Project(path: movie, clips: [Span(start: 0, end: 8)])
     p.name = "Clicks"
     p.padding = 0
@@ -203,11 +203,11 @@ final class Host<V: View>: NSHostingView<V> {
     ed.close()
     await rest(400)
     check(ed.project == nil, "home returns")
-    let extra = dir.appending(path: "extra.macru")
+    let extra = dir.appending(path: "extra.macri")
     try FileManager.default.copyItem(at: file, to: extra)
     await rest(900)
     check(library.items.count == 2, "library shows a new file by itself", "\(library.items.count)")
-    let stale = library.items.first { $0.url.lastPathComponent == "extra.macru" }
+    let stale = library.items.first { $0.url.lastPathComponent == "extra.macri" }
     try FileManager.default.removeItem(at: extra)
     check(stale.map { !library.verify($0) } == true, "a deleted video cannot be opened")
     await library.reload()
@@ -215,7 +215,7 @@ final class Host<V: View>: NSHostingView<V> {
     await rest(900)
     try FileManager.default.removeItem(at: extra)
     await rest(900)
-    check(library.items.map(\.url.lastPathComponent) == ["clicks.macru"], "library drops a file deleted in Finder", "\(library.items.count)")
+    check(library.items.map(\.url.lastPathComponent) == ["clicks.macri"], "library drops a file deleted in Finder", "\(library.items.count)")
 
     // The floating widget and the setup assistant in their real windows.
     let model = Launcher(rec)
@@ -242,7 +242,7 @@ final class Host<V: View>: NSHostingView<V> {
     check(setup.visible, "setup assistant opens")
     setup.next()
     check(setup.step == .screen, "setup moves to screen recording")
-    for w in NSApp.windows where w.title == "Set up Macru" { w.close() }
+    for w in NSApp.windows where w.title == "Set up Macri" { w.close() }
     check(!setup.visible, "setup can be closed")
     for k in ["setup.step", "target"] { UserDefaults.standard.removeObject(forKey: k) }
   }

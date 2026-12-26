@@ -13,7 +13,7 @@ struct Item: Identifiable, Equatable {
   var id: URL { url }
 }
 @MainActor final class Library: ObservableObject {
-  static let recordings = URL.moviesDirectory.appending(path: "Macru")
+  static let recordings = URL.moviesDirectory.appending(path: "Macri")
   @Published private(set) var items = [Item]()
   @Published private(set) var loaded = false
   let folders: [URL]
@@ -36,7 +36,7 @@ struct Item: Identifiable, Equatable {
       ((try? fm.contentsOfDirectory(
         at: folder, includingPropertiesForKeys: [.contentModificationDateKey],
         options: .skipsHiddenFiles)) ?? []).compactMap { url -> Item? in
-          guard url.pathExtension == "macru", let data = try? Data(contentsOf: url),
+          guard url.pathExtension == "macri", let data = try? Data(contentsOf: url),
             let s = try? JSONDecoder().decode(Summary.self, from: data)
           else { return nil }
           var movie = s.path
@@ -110,7 +110,7 @@ struct Item: Identifiable, Equatable {
     cache.setObject(image, forKey: key)
     return image
   }
-  /// Moves the project to the Trash. Recordings made by Macru go with it, imported files never do.
+  /// Moves the project to the Trash. Recordings made by Macri go with it, imported files never do.
   func trash(_ item: Item) throws {
     let fm = FileManager.default
     var files = [item.url]
@@ -253,7 +253,7 @@ struct Home: View {
       Image(systemName: "sparkles.rectangle.stack").font(.system(size: 46, weight: .light))
         .foregroundStyle(accent)
       Text("Make your first video").font(.system(size: 22, weight: .bold))
-      Text("Record your screen, then Macru opens it here ready to edit.\nYou can also drop a video on this window.")
+      Text("Record your screen, then Macri opens it here ready to edit.\nYou can also drop a video on this window.")
         .multilineTextAlignment(.center).foregroundStyle(.secondary).font(.system(size: 14))
       HStack(spacing: 10) {
         recordButton
@@ -332,7 +332,7 @@ struct Home: View {
       }
     }
     .alert(
-      "Macru", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })
+      "Macri", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })
     ) {
       Button("OK") {}
     } message: {

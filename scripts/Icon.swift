@@ -1,6 +1,9 @@
 import AppKit
 
-let folder = URL(fileURLWithPath: ".build/Macru.iconset")
+let folder = URL(fileURLWithPath: ".build/Macri.iconset")
+guard let art = NSImage(contentsOf: URL(fileURLWithPath: "assets/icon.svg")) else {
+  fatalError("assets/icon.svg is missing or not readable")
+}
 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 for edge in [16, 32, 128, 256, 512] {
   for factor in [1, 2] {
@@ -9,19 +12,7 @@ for edge in [16, 32, 128, 256, 512] {
       bitmapDataPlanes: nil, pixelsWide: n, pixelsHigh: n, bitsPerSample: 8, samplesPerPixel: 4,
       hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bmp)
-    let scale = Double(n) / 1024
-    NSGraphicsContext.current!.cgContext.scaleBy(x: scale, y: scale)
-    let shape = NSBezierPath(
-      roundedRect: NSRect(x: 92, y: 92, width: 840, height: 840), xRadius: 190, yRadius: 190)
-    NSColor(red: 0.39, green: 0.28, blue: 0.95, alpha: 1).setFill()
-    shape.fill()
-    NSColor.white.setStroke()
-    let screen = NSBezierPath(
-      roundedRect: NSRect(x: 232, y: 288, width: 560, height: 448), xRadius: 104, yRadius: 104)
-    screen.lineWidth = 58
-    screen.stroke()
-    NSColor.white.setFill()
-    NSBezierPath(ovalIn: NSRect(x: 397, y: 397, width: 230, height: 230)).fill()
+    art.draw(in: NSRect(x: 0, y: 0, width: n, height: n))
     let name = "icon_\(edge)x\(edge)" + (factor == 2 ? "@2x" : "") + ".png"
     try bmp.representation(using: .png, properties: [:])!.write(to: folder.appending(path: name))
   }
@@ -39,4 +30,4 @@ for (tag, name) in [
   icons += block(tag, try Data(contentsOf: folder.appending(path: "icon_\(name).png")))
 }
 try block("icns", icons).write(
-  to: URL(fileURLWithPath: "dist/Macru.app/Contents/Resources/Macru.icns"))
+  to: URL(fileURLWithPath: "dist/Macri.app/Contents/Resources/Macri.icns"))

@@ -37,17 +37,25 @@ extension View {
   /// Glass for things that float over other content.
   @ViewBuilder func glass(_ radius: Double, floating: Bool = false) -> some View {
     let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-    if #available(macOS 26, *) {
-      glassEffect(.regular.tint(.black.opacity(0.45)), in: shape)
-        .overlay(shape.stroke(.white.opacity(0.12), lineWidth: 0.5).allowsHitTesting(false))
-    } else {
-      background {
-        ZStack {
-          if floating { Frost() } else { Rectangle().fill(.regularMaterial) }
-          Color.black.opacity(0.35)
-        }.clipShape(shape)
-      }.overlay(shape.stroke(.white.opacity(0.16), lineWidth: 0.7).allowsHitTesting(false))
-    }
+    // Xcode 16 does not know the glass effect, so it always builds the fallback.
+    #if compiler(>=6.2)
+      if #available(macOS 26, *) {
+        glassEffect(.regular.tint(.black.opacity(0.45)), in: shape)
+          .overlay(shape.stroke(.white.opacity(0.12), lineWidth: 0.5).allowsHitTesting(false))
+      } else {
+        frosted(shape, floating)
+      }
+    #else
+      frosted(shape, floating)
+    #endif
+  }
+  private func frosted(_ shape: RoundedRectangle, _ floating: Bool) -> some View {
+    background {
+      ZStack {
+        if floating { Frost() } else { Rectangle().fill(.regularMaterial) }
+        Color.black.opacity(0.35)
+      }.clipShape(shape)
+    }.overlay(shape.stroke(.white.opacity(0.16), lineWidth: 0.7).allowsHitTesting(false))
   }
   /// A light translucent pane. It never blurs video, so playback stays cheap.
   func pane(_ radius: Double = 18) -> some View {

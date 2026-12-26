@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 mkdir -p .build
 d=$(mktemp -d "$PWD/.build/features.XXXXXX")
 echo "$d"
-swiftc -swift-version 5 -D MACRU_QA -suppress-warnings -module-cache-path .build/cache -target "$(uname -m)-apple-macos15" Sources/Macru/*.swift scripts/Features.swift -o "$d/test" &
+swiftc -swift-version 5 -D MACRI_QA -suppress-warnings -module-cache-path .build/cache -target "$(uname -m)-apple-macos15" Sources/Macri/*.swift scripts/Features.swift -o "$d/test" &
 build=$!
 make() { ffmpeg -loglevel error -y "$@"; }
 mkdir "$d/media"
@@ -21,7 +21,7 @@ say -v Samantha -r 170 -o "$d/say.aiff" "Welcome to the screen recorder. [[slnc 
 make -i "$d/say.aiff" -f lavfi -i "anoisesrc=a=0.02:c=pink:r=48000" -filter_complex "[0]aresample=48000[v];[v][1]amix=inputs=2:duration=first:normalize=0" -ac 1 -c:a aac "$m/voice.m4a"
 wait $build
 pids=()
-for part in ${MACRU_PARTS:-model render audio editor}; do
+for part in ${MACRI_PARTS:-model render audio editor}; do
   cp -R "$m" "$d/$part"
   "$d/test" "$d/$part" "$part" > "$d/$part.log" 2>&1 &
   pids+=($!)

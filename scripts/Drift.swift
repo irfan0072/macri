@@ -12,7 +12,7 @@ import ScreenCaptureKit
         contentRect: NSRect(x: 50, y: 100, width: 360, height: 210), styleMask: .borderless,
         backing: .buffered, defer: false)
       win.backgroundColor = .black
-      let label = NSTextField(labelWithString: "Macru sync")
+      let label = NSTextField(labelWithString: "Macri sync")
       label.frame = NSRect(x: 10, y: 12, width: 330, height: 36)
       label.font = .monospacedSystemFont(ofSize: 18, weight: .semibold)
       label.textColor = .systemPurple
@@ -54,7 +54,7 @@ import ScreenCaptureKit
             win.backgroundColor = light ? .white : .black
             last = light
           }
-          label.stringValue = "Macru sync · " + clockText(t)
+          label.stringValue = "Macri sync · " + clockText(t)
           try await Task.sleep(for: .milliseconds(10))
           guard r.phase == "Recording" else { throw Problem(r.error ?? r.phase) }
         }

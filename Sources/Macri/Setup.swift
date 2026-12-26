@@ -1,7 +1,7 @@
 import AVFoundation
 import SwiftUI
 
-/// A macOS privacy permission Macru can use.
+/// A macOS privacy permission Macri can use.
 enum Access: Equatable, CaseIterable {
   case screen, mic, camera, keys
   enum State { case allowed, denied, unasked }
@@ -83,7 +83,7 @@ func relaunch() {
       let w = NSWindow(
         contentRect: CGRect(x: 0, y: 0, width: 620, height: 560),
         styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
-      w.title = "Set up Macru"
+      w.title = "Set up Macri"
       w.titleVisibility = .hidden
       w.titlebarAppearsTransparent = true
       w.isMovableByWindowBackground = true
@@ -169,7 +169,7 @@ struct SetupView: View {
   private var welcome: some View {
     VStack(spacing: 26) {
       Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 92, height: 92)
-      heading("Welcome to Macru", "Record your screen and turn it into a polished video.")
+      heading("Welcome to Macri", "Record your screen and turn it into a polished video.")
       VStack(spacing: 14) {
         point("record.circle", "Record", "Your screen, voice and face")
         point("pencil.tip.crop.circle", "Draw", "Point things out while you talk")
@@ -181,7 +181,7 @@ struct SetupView: View {
   private var sample: some View {
     HStack(spacing: 10) {
       Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 26, height: 26)
-      Text("Macru").font(.system(size: 13, weight: .medium))
+      Text("Macri").font(.system(size: 13, weight: .medium))
       Spacer()
       Capsule().fill(setup.states[.screen] == .allowed ? .green : accent).frame(width: 34, height: 20)
         .overlay(alignment: .trailing) { Circle().fill(.white).padding(2) }
@@ -203,13 +203,13 @@ struct SetupView: View {
         .system(size: 50, weight: .light)
       ).foregroundStyle(accent)
       heading(
-        "Let Macru see your screen",
+        "Let Macri see your screen",
         "macOS asks you to approve this once. Recordings stay on this Mac.")
       VStack(alignment: .leading, spacing: 12) {
         numbered(1, "Press Allow, then Open System Settings.")
-        numbered(2, "Turn on the switch next to Macru.")
+        numbered(2, "Turn on the switch next to Macri.")
         sample.padding(.leading, 36)
-        numbered(3, "Choose Quit & Reopen. Macru continues here.")
+        numbered(3, "Choose Quit & Reopen. Macri continues here.")
       }.padding(18).frame(width: 440).pane(18)
       VStack(spacing: 6) {
         Button(help ? "Hide help" : "The switch is on, but nothing happens") {
@@ -218,10 +218,10 @@ struct SetupView: View {
         if help {
           VStack(spacing: 8) {
             Text(
-              "Press Reopen Macru. If that does not help, select Macru in the list, remove it with the − button, then press Allow again."
+              "Press Reopen Macri. If that does not help, select Macri in the list, remove it with the − button, then press Allow again."
             ).font(.system(size: 12)).foregroundStyle(.secondary).multilineTextAlignment(.center)
               .fixedSize(horizontal: false, vertical: true)
-            Button("Reopen Macru") { relaunch() }.buttonStyle(PillStyle())
+            Button("Reopen Macri") { relaunch() }.buttonStyle(PillStyle())
           }.frame(width: 420)
         }
       }
@@ -260,9 +260,9 @@ struct SetupView: View {
   private var ready: some View {
     VStack(spacing: 24) {
       Image(systemName: "checkmark.seal.fill").font(.system(size: 56)).foregroundStyle(.green)
-      heading("You are ready", "Macru lives in a small bar at the bottom of your screen.")
+      heading("You are ready", "Macri lives in a small bar at the bottom of your screen.")
       VStack(spacing: 14) {
-        point("menubar.rectangle", "Menu bar", "Macru is always one click away at the top")
+        point("menubar.rectangle", "Menu bar", "Macri is always one click away at the top")
         point("command", Hotkeys.Action.record.label, "Starts or stops a recording in any app")
         point("square.grid.2x2", "Videos", "Everything you record is saved there")
       }.padding(18).frame(width: 420).pane(18)

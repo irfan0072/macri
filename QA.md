@@ -1,6 +1,6 @@
-# Macru 0.5.0 verification
+# Macri 0.6.0 verification
 
-One Apple Silicon Mac, macOS 26.7.3. All captures used Macru's own test windows.
+One Apple Silicon Mac, macOS 26.7.3. All captures used Macri's own test windows.
 
 | Check | Result |
 |---|---|
@@ -13,11 +13,11 @@ One Apple Silicon Mac, macOS 26.7.3. All captures used Macru's own test windows.
 | `drift.sh`, five minutes | Median audio offset 20 ms, start-to-end change 0.19 ms, largest difference 25 ms. |
 | App size | 3.5 MB universal app, 1.6 MB ZIP. |
 
-The interface redesign (recording bar, setup assistant, tours, library) was checked with `features.sh` (101 checks), `clicks.sh` (30 checks), `test.sh`, the pause and draw modes of `live.sh`, and pictures from `shots.sh`. In a packaged copy without permissions, the first launch, setup steps, library and the redirect from New recording to setup worked. With permissions granted, the packaged app was checked from the new bar: resuming setup after macOS reopened the app, the window picker, options, a 10.7 s full-screen take with microphone and camera, area selection, discard, the editor tour and the library. Macru's own controls did not appear in the take. Two layout flaws found there (an empty strip above the editor and a tour highlight that jumped) are fixed in the source and checked in a separate copy.
+The interface redesign (recording bar, setup assistant, tours, library) was checked with `features.sh` (101 checks), `clicks.sh` (33 checks), `test.sh`, the pause and draw modes of `live.sh`, and pictures from `shots.sh`. In a packaged copy without permissions, the first launch, setup steps, library and the redirect from New recording to setup worked. With permissions granted, the packaged app was checked from the new bar: resuming setup after macOS reopened the app, the window picker, options, a 10.7 s full-screen take with microphone and camera, area selection, discard, the editor tour and the library. Macri's own controls did not appear in the take. Two layout flaws found there (an empty strip above the editor and a tour highlight that jumped) are fixed in the source and checked in a separate copy.
 
-Found and fixed during this round: the play button stayed on Pause after the video ended, Live Text analyzed paused frames, the drawing toolbar was wider than its window, still screens rendered at very low frame rates, a recording started with the main window closed did not open the editor, and Macru's own controls could enter a full-screen recording when its main window was closed.
+Found and fixed during this round: the play button stayed on Pause after the video ended, Live Text analyzed paused frames, the drawing toolbar was wider than its window, still screens rendered at very low frame rates, a recording started with the main window closed did not open the editor, and Macri's own controls could enter a full-screen recording when its main window was closed.
 
-## Not verified in 0.5.0
+## Not verified in 0.6.0
 
 - Microphone and camera menus with more than one device.
 - Multiple displays, Intel, macOS 15 and a clean-machine install.
@@ -27,7 +27,7 @@ Found and fixed during this round: the play button stayed on Pause after the vid
 
 ## Real hardware
 
-Tested on one Apple Silicon MacBook Air with FaceTime HD Camera, built-in microphone and speakers. The separate Macru QA bundle uses the same Recorder, FaceCamera, Transcriber, Render and export sources. Only the test target includes playback from its own process in system audio. The application normally excludes its own audio. Camera and microphone permission grants to the test bundle do not transfer to Macru.
+Tested on one Apple Silicon MacBook Air with FaceTime HD Camera, built-in microphone and speakers. The separate Macri QA bundle uses the same Recorder, FaceCamera, Transcriber, Render and export sources. Only the test target includes playback from its own process in system audio. The application normally excludes its own audio. Camera and microphone permission grants to the test bundle do not transfer to Macri.
 
 | Check | Result |
 |---|---|
@@ -46,13 +46,13 @@ The QA hardware script plays an English reference at reduced player volume. Its 
 ```sh
 bash scripts/hardware.sh --sound --pause --speech
 bash scripts/hardware.sh --combined --speech
-MACRU_SECONDS=3 MACRU_TEST_MODES="faults moving area 4k" bash scripts/live.sh
+MACRI_SECONDS=3 MACRI_TEST_MODES="faults moving area 4k" bash scripts/live.sh
 bash scripts/external.sh
 ```
 
 ## Remaining release gates
 
-- macOS denied Screen & System Audio Recording to Macru Window Check. The cross-process fixture needs a user-granted permission. Verify the packaged app's own permission flow, full-display and other-app recording, and real pointer interaction separately.
+- macOS denied Screen & System Audio Recording to Macri Window Check. The cross-process fixture needs a user-granted permission. Verify the packaged app's own permission flow, full-display and other-app recording, and real pointer interaction separately.
 - Multiple monitors, Intel, macOS 15, physical device disconnection, actual sleep/wake, extended A/V drift, low-memory stress and a clean-machine install remain unverified. One monitor and one Mac were available. The sleep handler requests a pause, but macOS can suspend the process before it finishes.
 - The local build is ad hoc signed. Apple Development and Apple Distribution identities were present, but no Developer ID Application identity. Apple notarization and clean-machine Gatekeeper verification remain outstanding. Some synchronous AVFoundation metadata APIs still issue deprecation warnings.
 
@@ -75,7 +75,7 @@ The joined movie was edited with a generated test overlay, supplied cursor point
 
 ```sh
 bash scripts/live.sh
-MACRU_SECONDS=120 MACRU_TEST_MODES=60 bash scripts/live.sh
+MACRI_SECONDS=120 MACRI_TEST_MODES=60 bash scripts/live.sh
 bash scripts/test.sh
 ```
 
@@ -110,9 +110,9 @@ Second round, with the fixed app:
 | Microphone sync | 14 to 22 ms after system audio in both parts. |
 | Processor use while recording | About 25 to 40%, mostly macOS reaction detection. |
 | Window picker | Passed. Only real app windows are listed. |
-| Window with Stage Manager on | **Failed again.** macOS ignored the request to bring the window forward while Macru was in the background. |
+| Window with Stage Manager on | **Failed again.** macOS ignored the request to bring the window forward while Macri was in the background. |
 
-Macru now asks Launch Services to bring the window forward. A separate test app confirmed this from the background with Finder and System Settings.
+Macri now asks Launch Services to bring the window forward. A separate test app confirmed this from the background with Finder and System Settings.
 
 Third round, with that version:
 
@@ -127,12 +127,12 @@ Fourth round (2026-12-27), same app, with TextEdit in front:
 | Check | Result |
 |---|---|
 | Start, pause, resume, draw, clear and stop shortcuts | Passed. All were pressed while TextEdit was in front. |
-| Recorded keystrokes | Shortcuts such as ⌘A were saved and drawn in the export. The typed word "plain" was not saved. **Problem:** Macru's own ⌃⌥D, ⌃⌥X and ⌃⌥P were saved too. |
+| Recorded keystrokes | Shortcuts such as ⌘A were saved and drawn in the export. The typed word "plain" was not saved. **Problem:** Macri's own ⌃⌥D, ⌃⌥X and ⌃⌥P were saved too. |
 | MP4 export, 1080p, 29.4 s | Passed. 1920 × 1248, 30 fps, 883 frames, sound included, decodes cleanly. Ready in about 6 seconds. |
 | GIF export, Medium | **Failed.** It decoded cleanly but played for 30.9 s instead of 29.4 s, because every frame delay was rounded up. The file was 60 MB. |
 | Timeline after a resume | **Problem:** the second microphone and camera parts went to new rows below the visible area. |
 | Opening the editor | **Problem:** the video name was selected, so typing could replace it. |
-| Options after a restart | **Problem:** "Show keyboard shortcuts" was lost when Macru quit before a recording was started with the button. |
+| Options after a restart | **Problem:** "Show keyboard shortcuts" was lost when Macri quit before a recording was started with the button. |
 
 All five problems are fixed. Fifth round, with the fixed app:
 
@@ -141,8 +141,8 @@ All five problems are fixed. Fifth round, with the fixed app:
 | GIF export, Medium, 20 s test video | Passed. 300 frames play for exactly 20.00 s. The file was 14 MB. |
 | Timeline of a two-part project | Passed. Both microphone parts share one row and both camera parts share the next, all visible. A generated project was used, not a new recording. |
 | Opening the editor | Passed. The video name is not selected. |
-| Options after quitting | Passed. "Show keyboard shortcuts" was saved when Macru quit. |
-| Macru's own shortcuts left out of the video | Passed in a 25.4 s recording with microphone and camera, paused and resumed. ⌘A, ⌘→ and ⌘← were saved; ⌃⌥D, ⌃⌥X, ⌃⌥P and the typed word were not. |
+| Options after quitting | Passed. "Show keyboard shortcuts" was saved when Macri quit. |
+| Macri's own shortcuts left out of the video | Passed in a 25.4 s recording with microphone and camera, paused and resumed. ⌘A, ⌘→ and ⌘← were saved; ⌃⌥D, ⌃⌥X, ⌃⌥P and the typed word were not. |
 | Timeline after that resume | Passed. One microphone row and one camera row, both visible. |
 
 Still not checked in the packaged app: Copy to clipboard, choosing a second camera or microphone, several displays, Intel, macOS 15, a clean Mac and notarization.

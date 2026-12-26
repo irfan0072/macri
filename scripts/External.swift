@@ -19,7 +19,7 @@ import ScreenCaptureKit
         guard
           let w = r.windows.first(where: {
             $0.windowID == wid && $0.owningApplication?.processID == pid
-              && $0.title == "Macru disposable test pattern"
+              && $0.title == "Macri disposable test pattern"
           })
         else {
           throw Problem(r.error ?? "Fixture not in source picker")

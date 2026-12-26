@@ -6,14 +6,14 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Macru Project</string>
+			<string>Macri Project</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.macru.project</string>
+				<string>org.macri.project</string>
 			</array>
 		</dict>
 		<dict>
@@ -30,19 +30,19 @@
 		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
-	<string>Macru</string>
+	<string>Macri</string>
 	<key>CFBundleIconFile</key>
-	<string>Macru</string>
+	<string>Macri</string>
 	<key>CFBundleIdentifier</key>
-	<string>org.macru.recorder</string>
+	<string>org.macri.recorder</string>
 	<key>CFBundleName</key>
-	<string>Macru</string>
+	<string>Macri</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.5.0</string>
+	<string>0.6.0</string>
 	<key>CFBundleVersion</key>
-	<string>5</string>
+	<string>6</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.video</string>
 	<key>LSMinimumSystemVersion</key>
@@ -65,14 +65,14 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Macru Project</string>
+			<string>Macri Project</string>
 			<key>UTTypeIdentifier</key>
-			<string>org.macru.project</string>
+			<string>org.macri.project</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>macru</string>
+					<string>macri</string>
 				</array>
 			</dict>
 		</dict>

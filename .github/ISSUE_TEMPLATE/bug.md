@@ -1,16 +1,13 @@
 ---
 name: Bug report
-about: Report an unexpected result with a reproducible example
+about: Something does not work
 title: "[Bug] "
+labels: bug
 ---
-For vulnerabilities, use the private reporting link in SECURITY.md.
+What did you do?
 
-### Environment
+What did you expect, and what happened instead?
 
-App version, Mac model and macOS version
+Macri version, macOS version and Mac model
 
-### Steps to reproduce
-
-### Expected and actual results
-
-Please omit private recordings, personal paths and credentials.
+Reports are public. Please leave out private recordings and personal information.

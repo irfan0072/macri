@@ -25,7 +25,7 @@ struct ExportOptions: Equatable {
 }
 
 @MainActor final class Editor: ObservableObject {
-  static let support = URL.applicationSupportDirectory.appending(path: "Macru")
+  static let support = URL.applicationSupportDirectory.appending(path: "Macri")
   @Published private(set) var project: Project?
   /// Every edit is written here automatically.
   private(set) var file: URL?
@@ -61,7 +61,7 @@ struct ExportOptions: Equatable {
   private var gifTask: Task<Void, Never>?
   private var job: Task<Void, Never>?
   private var pendingSave: DispatchWorkItem?
-  private let saveQueue = DispatchQueue(label: "org.macru.save")
+  private let saveQueue = DispatchQueue(label: "org.macri.save")
   private let speech = Transcriber()
   var time: Double {
     get { head.time }
@@ -163,7 +163,7 @@ struct ExportOptions: Equatable {
     do {
       var p: Project
       let destination: URL
-      if url.pathExtension.lowercased() == "macru" {
+      if url.pathExtension.lowercased() == "macri" {
         p = try Editor.read(url)
         guard FileManager.default.fileExists(atPath: p.path) else {
           throw Problem(
@@ -181,7 +181,7 @@ struct ExportOptions: Equatable {
         let stem = url.deletingPathExtension().lastPathComponent
         p.name = stem
         destination = Editor.support.appending(
-          path: "Projects/\(stem)-\(UUID().uuidString.prefix(8)).macru")
+          path: "Projects/\(stem)-\(UUID().uuidString.prefix(8)).macri")
       }
       let render = try Render(p, limit: 1440)
       let asset = AVURLAsset(url: URL(fileURLWithPath: p.path))
@@ -631,14 +631,14 @@ struct ExportOptions: Equatable {
 
   func open() {
     let panel = NSOpenPanel()
-    panel.allowedContentTypes = [.movie, UTType(filenameExtension: "macru")!]
+    panel.allowedContentTypes = [.movie, UTType(filenameExtension: "macri")!]
     if panel.runModal() == .OK, let url = panel.url { load(url) }
   }
   func saveCopy() {
     guard let p = project else { return }
     let panel = NSSavePanel()
-    panel.nameFieldStringValue = (p.name ?? "Edit") + ".macru"
-    panel.allowedContentTypes = [UTType(filenameExtension: "macru")!]
+    panel.nameFieldStringValue = (p.name ?? "Edit") + ".macri"
+    panel.allowedContentTypes = [UTType(filenameExtension: "macri")!]
     guard panel.runModal() == .OK, let url = panel.url else { return }
     do {
       try Editor.write(p, to: url)
@@ -691,11 +691,11 @@ struct ExportOptions: Equatable {
     guard let p = project, progress == nil else { return }
     player.pause()
     let ext = options.gif ? "gif" : "mp4"
-    let name = (p.name ?? "Macru").replacingOccurrences(of: "/", with: "-")
+    let name = (p.name ?? "Macri").replacingOccurrences(of: "/", with: "-")
       .replacingOccurrences(of: ":", with: ".")
     let url: URL
     if copy {
-      let folder = FileManager.default.temporaryDirectory.appending(path: "Macru Clipboard")
+      let folder = FileManager.default.temporaryDirectory.appending(path: "Macri Clipboard")
       try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
       url = folder.appending(path: name + "." + ext)
     } else {

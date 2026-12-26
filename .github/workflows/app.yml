@@ -1,0 +1,37 @@
+# Builds the app for every change. A version tag such as v0.6.0 also creates a draft release.
+name: App
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/build.sh
+      - run: cd dist && shasum -a 256 Macri.zip > CHECKSUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Macri
+          path: |
+            dist/Macri.zip
+            dist/CHECKSUMS
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Macri
+          path: dist
+      - run: gh release create "$GITHUB_REF_NAME" dist/Macri.zip dist/CHECKSUMS --draft --generate-notes
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}

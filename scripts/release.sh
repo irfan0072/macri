@@ -6,9 +6,9 @@ cd "$(dirname "$0")/.."
 [[ "$SIGN_IDENTITY" == "Developer ID Application:"* ]] || { echo "Developer ID Application identity required"; exit 1; }
 bash scripts/test.sh
 bash scripts/build.sh
-xcrun notarytool submit dist/Macru.zip --keychain-profile "$NOTARY_PROFILE" --wait
-xcrun stapler staple dist/Macru.app
-xcrun stapler validate dist/Macru.app
-spctl --assess --type execute --verbose dist/Macru.app
-ditto -c -k --keepParent dist/Macru.app "dist/Macru-$(uname -m)-notarized.zip"
-shasum -a 256 "dist/Macru-$(uname -m)-notarized.zip" > dist/CHECKSUMS
+xcrun notarytool submit dist/Macri.zip --keychain-profile "$NOTARY_PROFILE" --wait
+xcrun stapler staple dist/Macri.app
+xcrun stapler validate dist/Macri.app
+spctl --assess --type execute --verbose dist/Macri.app
+ditto -c -k --keepParent dist/Macri.app "dist/Macri-$(uname -m)-notarized.zip"
+shasum -a 256 "dist/Macri-$(uname -m)-notarized.zip" > dist/CHECKSUMS

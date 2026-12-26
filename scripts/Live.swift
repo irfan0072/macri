@@ -12,9 +12,9 @@ import ScreenCaptureKit
         contentRect: NSRect(x: 80, y: 100, width: uhd ? 1920 : 960, height: uhd ? 1080 : 540),
         styleMask: [.borderless],
         backing: .buffered, defer: false)
-      win.title = "Macru capture benchmark"
+      win.title = "Macri capture benchmark"
       win.backgroundColor = .systemIndigo
-      let label = NSTextField(labelWithString: "Macru")
+      let label = NSTextField(labelWithString: "Macri")
       label.textColor = .white
       label.font = .monospacedSystemFont(ofSize: 44, weight: .bold)
       label.frame = NSRect(x: 60, y: 230, width: 820, height: 70)
@@ -27,7 +27,7 @@ import ScreenCaptureKit
       let start = CACurrentMediaTime()
       let timer = Timer.scheduledTimer(withTimeInterval: 1 / 60, repeats: true) { _ in
         let t = CACurrentMediaTime() - start
-        label.stringValue = String(format: "Macru   •   LIVE   %07.3f", t)
+        label.stringValue = String(format: "Macri   •   LIVE   %07.3f", t)
         label.frame.origin.y = 235 + 120 * sin(t * 2)
       }
       do {
@@ -48,7 +48,7 @@ import ScreenCaptureKit
         let pause = ["pause", "sleep"].contains(CommandLine.arguments[1])
         r.fps = Int(CommandLine.arguments[1]) ?? 30
         r.directory = URL(fileURLWithPath: CommandLine.arguments[2], isDirectory: true)
-        #if MACRU_QA
+        #if MACRI_QA
           let mode = CommandLine.arguments[1]
           if mode == "area" {
             guard let display = content.displays.first(where: { $0.frame.contains(w.frame) }) else {
@@ -96,7 +96,7 @@ import ScreenCaptureKit
           try await Task.sleep(for: .milliseconds(100))
         }
         guard r.phase == "Recording" else { throw Problem(r.error ?? r.phase) }
-        #if MACRU_QA
+        #if MACRI_QA
           if mode == "moving" {
             win.setFrameOrigin(NSPoint(x: 145, y: 120))
             try await Task.sleep(for: .milliseconds(450))
@@ -121,7 +121,7 @@ import ScreenCaptureKit
           guard r.phase == "Paused" else { throw Problem(r.error ?? r.phase) }
           let parts = try FileManager.default.contentsOfDirectory(
             at: r.directory, includingPropertiesForKeys: nil
-          ).filter { $0.pathExtension == "macru" }
+          ).filter { $0.pathExtension == "macri" }
           precondition(parts.count == 1)
           let edit = try JSONDecoder().decode(Project.self, from: Data(contentsOf: parts[0]))
           precondition(edit.duration > 2 && edit.segmentStarts == [0])
@@ -136,14 +136,14 @@ import ScreenCaptureKit
           try await Task.sleep(for: .seconds(3))
         } else {
           try await Task.sleep(
-            for: .seconds(Int(ProcessInfo.processInfo.environment["MACRU_SECONDS"] ?? "6") ?? 6))
+            for: .seconds(Int(ProcessInfo.processInfo.environment["MACRI_SECONDS"] ?? "6") ?? 6))
         }
         await r.stop()
         for _ in 0..<100 where r.busy { try await Task.sleep(for: .milliseconds(100)) }
         guard let result else { throw Problem(r.error ?? r.phase) }
         let saved = try JSONDecoder().decode(
           Project.self,
-          from: Data(contentsOf: result.deletingPathExtension().appendingPathExtension("macru")))
+          from: Data(contentsOf: result.deletingPathExtension().appendingPathExtension("macri")))
         precondition(saved.segmentStarts?.count == (pause ? 2 : 1))
         _ = try Render(saved)
         print("PASS final project recovery")
@@ -236,7 +236,7 @@ import ScreenCaptureKit
     _ = hud
     print("PASS controls appear, pass clicks through, and restore the main window")
     guard let result else { throw Problem(r.error ?? "No file") }
-    let p = try Editor.read(result.deletingPathExtension().appendingPathExtension("macru"))
+    let p = try Editor.read(result.deletingPathExtension().appendingPathExtension("macri"))
     let m = p.marks ?? []
     guard m.count == 2, m[0].points.count == 11, m[0].end < p.duration - 0.3, m[0].end > 0.8,
       abs(m[0].points[0].x - 0.2) < 0.01, abs(m[0].points[10].y - 0.3) < 0.01,
@@ -244,7 +244,7 @@ import ScreenCaptureKit
     else { throw Problem("Saved drawings are wrong: \(m) \(p.duration)") }
     _ = try Render(p)
     let left = try FileManager.default.contentsOfDirectory(atPath: r.directory.path)
-    precondition(left.filter { $0.hasSuffix(".macru") }.count == 1, "one project per recording")
+    precondition(left.filter { $0.hasSuffix(".macri") }.count == 1, "one project per recording")
     print("PASS drawings, eraser, pause and clear are saved in place")
 
     let old = Set(left)

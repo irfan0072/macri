@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="tile" x1="180" y1="100" x2="844" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a55ff"/><stop offset=".55" stop-color="#3a22b8"/><stop offset="1" stop-color="#1c0f5e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="716" cy="330" r="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7a6b" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".4" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="308" y1="352" x2="512" y2="604" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8f7dff"/><stop offset="1" stop-color="#e3ddff"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="650" y1="250" x2="780" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9a7a"/><stop offset="1" stop-color="#ff4d5e"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="188" fill="url(#tile)"/>
+  <rect x="100" y="100" width="824" height="824" rx="188" fill="url(#glow)"/>
+  <rect x="104" y="104" width="816" height="816" rx="184" fill="none" stroke="url(#edge)" stroke-width="8"/>
+  <g fill="none" stroke-width="112" stroke-linecap="round">
+    <path d="M308 352L512 604" stroke="url(#fold)"/>
+    <path d="M308 352V716" stroke="#fff"/>
+    <path d="M512 604L716 502V716" stroke="#fff" stroke-linejoin="round"/>
+  </g>
+  <circle cx="716" cy="330" r="68" fill="url(#dot)"/>
+</svg>

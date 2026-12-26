@@ -8,7 +8,7 @@ import ImageIO
       points: [Focus(t: 2.1, x: 0.6, y: 0.5)])
     p.speed = 1.25
     p.ratio = 2
-    p.title = "Macru"
+    p.title = "Macri"
     p.cover = true
     precondition(p.slice(0.4, 1.2) == [Span(start: 0.5, end: 1), Span(start: 2, end: 2.5)])
     precondition(abs(p.markers[0].t - 0.88) < 0.001)
@@ -33,7 +33,7 @@ import ImageIO
     composite.layers = [
       Layer(path: p.path, video: true, start: 0.3), Layer(path: p.path, video: false, gain: 0.35),
     ]
-    composite.captions = [Caption(text: "Macru · Layer test", start: 0.1, end: 2.8)]
+    composite.captions = [Caption(text: "Macri · Layer test", start: 0.1, end: 2.8)]
     composite.cursor = [Focus(t: 0, x: 0.1, y: 0.1), Focus(t: 1, x: 0.4, y: 0.5)]
     precondition(composite.srt.contains("00:00:00,100 --> 00:00:02,800"))
     let dir = out.deletingLastPathComponent()

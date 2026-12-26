@@ -67,7 +67,7 @@ import SwiftUI
 func chord(_ flags: NSEvent.ModifierFlags, code: Int, characters: String?) -> String? {
   // Only shortcuts are kept. Ordinary typing, including passwords, is never read into the project.
   guard flags.contains(.command) || flags.contains(.control) else { return nil }
-  // Macru's own shortcuts control the recording and do not belong in the video.
+  // Macri's own shortcuts control the recording and do not belong in the video.
   if flags.intersection([.command, .control, .option, .shift]) == [.control, .option],
     Hotkeys.Action.allCases.contains(where: { $0.key == code })
   {
