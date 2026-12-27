@@ -3,7 +3,7 @@ title: Download Macri: Free Screen Recorder for macOS
 description: Download the free Macri screen recorder for Mac. Works on Apple silicon and Intel with macOS 15 or later. Installation steps and file checksum included.
 ---
 <section class="page"><h1>Download Macri for Mac</h1><p class="lead">Version {{version}} for Apple silicon and Intel. A {{size}} download, free under the PolyForm Noncommercial License 1.0.0.</p>
-<div class="row"><a class="button" href="{{file}}">Download Macri.dmg</a>{{#github}}<a class="button plain" href="{{github}}/releases">All versions</a>{{/github}}</div></section>
+<div class="row"><a class="button" href="{{file}}">Download Macri.dmg</a>{{#checksum}}<a class="button plain" href="{{download_dir}}CHECKSUMS" download>SHA-256 checksum</a>{{/checksum}}</div></section>
 <section class="block split"><div><h2>Install it</h2><p>The first start takes a minute or two, because macOS asks for your approval.</p></div>
 <ol class="steps">
 <li><p>Open Macri.dmg and drag Macri onto the Applications folder next to it.</p></li>
@@ -11,6 +11,8 @@ description: Download the free Macri screen recorder for Mac. Works on Apple sil
 <li><p>Open System Settings, then Privacy &amp; Security. Scroll down and choose Open Anyway next to Macri.</p></li>
 <li><p>Follow the setup assistant. It shows how to allow screen recording and, if you like, your microphone and camera.</p></li>
 </ol></section>
-<section class="block"><h2>Why does macOS show a warning?</h2><p class="lead">Apple has not notarized this version, so macOS cannot confirm who made it. Only continue if you downloaded Macri from this website or its GitHub releases. You can also build the app from its source code.</p></section>
+<section class="block"><h2>Why does macOS show a warning?</h2><p class="lead">Apple has not notarized this version, so macOS cannot confirm who made it. Get Macri from the official website. You can also <a href="{{github}}#build-it">build the app from source</a>.</p></section>
 <section class="block"><h2>What you need</h2><ul class="facts"><li><h3>macOS 15 or later</h3><p>Sequoia, Tahoe or newer.</p></li><li><h3>Apple silicon or Intel</h3><p>The app contains versions for Apple silicon and Intel. So far it has been tested on Apple silicon only.</p></li><li><h3>Free disk space</h3><p>Recordings are saved in Movies, in a folder named Macri.</p></li></ul></section>
-<section class="block"><h2>Check the file</h2><p class="lead">Run this in Terminal and compare the result with the CHECKSUMS file of the release.</p><pre><code>shasum -a 256 ~/Downloads/Macri.dmg</code></pre></section>
+{{#checksum}}<section class="block"><h2>Check the file</h2><p class="lead">Run this command in Terminal. The first 64 characters of the result should match the SHA-256 checksum below.</p>
+<pre><code>shasum -a 256 ~/Downloads/Macri.dmg</code></pre>
+<p><code>{{checksum}}</code></p><p>If the values differ, do not open the file.</p></section>{{/checksum}}

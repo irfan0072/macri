@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Macri thumbnails</title>
+<!-- Three 1280 x 720 designs: #1, #2, #3. The lower right corner stays empty for YouTube's time label. -->
+<style>
+@font-face{font-family:Head;src:url(../assets/Geist.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:Head,system-ui;color:#fff;background:#110d22}
+section{display:none;position:absolute;inset:0;overflow:hidden}
+h1{position:absolute;font-weight:850;letter-spacing:-.055em;line-height:.92}
+.win{position:absolute;overflow:hidden;border-radius:26px;box-shadow:0 0 0 3px #ffffff40,0 50px 100px -10px #05030ce0}.win img{position:absolute;display:block}
+.brand{position:absolute;display:flex;align-items:center;gap:18px;font-size:50px;font-weight:750;letter-spacing:-.04em}.brand img{width:84px;margin:-2px}
+.a{position:absolute}
+</style>
+<section id="d1" style="background:linear-gradient(120deg,#5a45e8,#8d4396 60%,#e2606c)">
+<h1 style="left:60px;top:176px;font-size:150px">Free Mac<br>screen<br>recorder</h1>
+<div class="win" style="left:715px;top:95px;width:760px;height:500px;transform:rotate(-4deg)"><img src="../assets/report.webp" style="width:1000px;left:-150px;top:-10px"></div>
+<div class="a" style="left:712px;top:290px;width:560px;text-align:center;font-size:88px;font-weight:850;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:3px #20242c70;text-shadow:0 8px 26px #0009;transform:rotate(-14deg)">WATERMARK<div class="a" style="left:6px;right:6px;top:46%;height:20px;border-radius:20px;background:#ff3b30;box-shadow:0 6px 18px #0007"></div></div>
+<div class="brand" style="left:60px;top:42px"><img src="../assets/icon.webp">Macri</div>
+</section>
+<section id="d2" style="background:linear-gradient(130deg,#2a1c78,#110d22 55%,#5a2140)">
+<div class="win" style="left:690px;top:-60px;width:760px;height:640px;transform:rotate(3deg)"><img src="../assets/report.webp" style="width:3200px;left:-2560px;top:30px"></div>
+<div class="a" style="left:958px;top:148px;width:150px;height:150px;border-radius:50%;border:14px solid #ff6b63"></div>
+<svg class="a" style="left:1010px;top:200px;filter:drop-shadow(0 14px 18px #0008)" width="230" height="288" viewBox="0 0 40 50"><path d="M3 4L36 26L22 28L30 43L21 47L14 32L4 41Z" fill="#181533" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+<h1 style="left:56px;top:150px;font-size:238px;line-height:.84">Auto<br>zoom</h1>
+<div class="a" style="left:60px;top:574px;background:#ff6b63;color:#24060a;border-radius:20px;padding:14px 30px;font-size:52px;font-weight:800;letter-spacing:-.03em">Free for Mac</div>
+<div class="brand" style="left:60px;top:42px"><img src="../assets/icon.webp">Macri</div>
+</section>
+<section id="d3" style="background:#110d22">
+<div class="a" style="inset:0 640px 0 0;background:linear-gradient(#33373f,#17191d)"></div><div class="a" style="inset:0 0 0 640px;background:linear-gradient(150deg,#6a55ff,#8d4396 65%,#e2606c)"></div>
+<div class="a" style="left:120px;top:215px;width:400px;padding:30px;border-radius:26px;background:#fff;color:#20242c;transform:rotate(-5deg);box-shadow:0 40px 80px #000a"><b style="font-size:46px;letter-spacing:-.04em">Pay to export</b><div style="height:58px;border:3px solid #cfd4de;border-radius:14px;margin-top:22px;padding:12px 18px;font-size:24px;color:#889">Card number</div><div style="height:58px;border:3px solid #cfd4de;border-radius:14px;margin-top:14px;padding:12px 18px;font-size:24px;color:#889">Name on card</div><div style="margin-top:20px;background:#20242c;color:#fff;text-align:center;font-size:34px;font-weight:700;padding:16px;border-radius:14px">Pay now</div></div>
+<svg class="a" style="left:330px;top:350px" width="250" height="250" viewBox="0 0 100 100" stroke="#ff3b30" stroke-width="15" stroke-linecap="round"><path d="M14 14L86 86M86 14L14 86"/></svg>
+<div class="win" style="left:705px;top:225px;width:520px;height:293px;transform:rotate(3deg)"><img src="../assets/cam-1.webp" style="width:520px"></div>
+<h1 style="left:0;width:640px;text-align:center;top:58px;font-size:124px">Paywall</h1><h1 style="left:640px;width:640px;text-align:center;top:58px;font-size:124px">Free</h1>
+<div class="brand" style="left:706px;top:602px"><img src="../assets/icon.webp">Macri</div>
+</section>
+<script>
+document.querySelector('#d' + (location.hash.slice(1) || 1)).style.display = 'block';
+</script>

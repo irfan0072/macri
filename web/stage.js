@@ -95,3 +95,15 @@ setInterval(() => {
   const s = Math.floor((Date.now() - began) / 1000)
   clock.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
 }, 1000)
+
+// A large play button on the intro video. Without this script the normal controls still work.
+{
+  const film = document.querySelector('.film'), video = film.querySelector('video'), play = document.createElement('button');
+  play.className = 'play';
+  play.type = 'button';
+  play.setAttribute('aria-label', 'Play the intro video');
+  play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>';
+  play.onclick = () => { video.play(); video.focus(); };
+  video.addEventListener('play', () => { play.hidden = true; });
+  film.append(play);
+}

@@ -1,0 +1,226 @@
+[
+{
+"t": 0,
+"name": "First frame"
+},
+{
+"t": 2.4,
+"name": "An hour of editing"
+},
+{
+"t": 5.8,
+"name": "Press export"
+},
+{
+"t": 7.2,
+"name": "Payment page"
+},
+{
+"t": 10.4,
+"name": "Watermark"
+},
+{
+"t": 15.6,
+"name": "Meet Macri"
+},
+{
+"t": 19.5,
+"name": "No limits"
+},
+{
+"t": 22.9,
+"name": "Whole screen"
+},
+{
+"t": 24.3,
+"name": "Window"
+},
+{
+"t": 25.3,
+"name": "Area"
+},
+{
+"t": 29.1,
+"name": "Mic, sound, camera"
+},
+{
+"t": 30.2,
+"name": "Own tracks"
+},
+{
+"t": 33.6,
+"name": "4K and 60 fps"
+},
+{
+"t": 35.1,
+"name": "Pause"
+},
+{
+"t": 37,
+"name": "Shortcuts"
+},
+{
+"t": 39.7,
+"name": "Bar stays hidden"
+},
+{
+"t": 42,
+"name": "Before the click"
+},
+{
+"t": 44.6,
+"name": "Auto zoom"
+},
+{
+"t": 47.3,
+"name": "Move and resize"
+},
+{
+"t": 48.7,
+"name": "Follow cursor"
+},
+{
+"t": 50.7,
+"name": "Smooth cursor"
+},
+{
+"t": 59.2,
+"name": "Draw tools"
+},
+{
+"t": 61.1,
+"name": "Spotlight"
+},
+{
+"t": 62.8,
+"name": "Blur"
+},
+{
+"t": 65.7,
+"name": "Change a drawing"
+},
+{
+"t": 67.6,
+"name": "Editor"
+},
+{
+"t": 69.3,
+"name": "Split"
+},
+{
+"t": 70.1,
+"name": "Trim"
+},
+{
+"t": 70.9,
+"name": "Reorder"
+},
+{
+"t": 72.5,
+"name": "Speed"
+},
+{
+"t": 74.2,
+"name": "Cut pauses"
+},
+{
+"t": 75.7,
+"name": "Clean noise"
+},
+{
+"t": 79,
+"name": "Captions"
+},
+{
+"t": 80.9,
+"name": "SRT in and out"
+},
+{
+"t": 83.8,
+"name": "Music and fade"
+},
+{
+"t": 85.4,
+"name": "Show shortcuts"
+},
+{
+"t": 88.4,
+"name": "Background"
+},
+{
+"t": 90.5,
+"name": "Corners, shadow"
+},
+{
+"t": 91.8,
+"name": "Crop"
+},
+{
+"t": 93,
+"name": "Logo"
+},
+{
+"t": 94.05,
+"name": "Camera spot 1"
+},
+{
+"t": 94.72,
+"name": "Camera spot 2"
+},
+{
+"t": 97.8,
+"name": "MP4 in 4K"
+},
+{
+"t": 99.7,
+"name": "GIF"
+},
+{
+"t": 101,
+"name": "No payment page"
+},
+{
+"t": 102.2,
+"name": "No watermark"
+},
+{
+"t": 103.4,
+"name": "Just your video"
+},
+{
+"t": 104.7,
+"name": "Edits saved"
+},
+{
+"t": 107,
+"name": "Library"
+},
+{
+"t": 111.4,
+"name": "Private"
+},
+{
+"t": 114.5,
+"name": "Public source"
+},
+{
+"t": 119.2,
+"name": "Free, macOS 15"
+},
+{
+"t": 121.4,
+"name": "Setup assistant"
+},
+{
+"t": 125,
+"name": "Download"
+},
+{
+"t": 128.6,
+"name": "Press record"
+},
+{
+"t": 131.5,
+"name": "Last frame"
+}
+]

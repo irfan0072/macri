@@ -4,7 +4,7 @@
 SITE_URL, REPOSITORY (owner/name) and GOOGLE_VERIFICATION override web/site.json.
 The GitHub Pages workflow sets the first two by itself.
 """
-import html, json, os, re, shutil, sys
+import hashlib, html, json, os, re, shutil, sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
@@ -50,11 +50,17 @@ def graph(page, titles):
     if url:
         app |= {"url": url + "/", "image": url + "/static/icon.png", "screenshot": url + "/static/editor.webp"}
     if github:
-        app |= {"downloadUrl": github + "/releases/latest/download/Macri.dmg", "sameAs": github}
+        app["sameAs"] = github
+    if download_origin:
+        app["downloadUrl"] = download_origin + "/downloads/Macri.dmg"
     items = []
     if not page["slug"]:
         site = {"@type": "WebSite", "name": name}
         items = [site | ({"url": url + "/"} if url else {}), app]
+        if url:
+            items.append({"@type": "VideoObject", "name": "Macri: free screen recorder and video editor for Mac",
+                          "description": "Record your Mac screen, zoom in on clicks, draw while you talk, edit and export, in two minutes.",
+                          "thumbnailUrl": url + "/static/intro.jpg", "contentUrl": url + "/static/intro.mp4", "inLanguage": "en", "uploadDate": "2026-12-27T00:00:00+06:00", "duration": "PT2M12S"})
     else:
         if page["slug"] == "download/":
             items.append(app)
@@ -88,7 +94,7 @@ def render(page, titles, layout):
         "type": "article" if page.get("kind") == "article" else "website", "site_name": name, "title": page["title"], "description": page["description"],
         **({"url": here, "image": url + "/static/social.png", "image:width": "1200", "image:height": "630", "image:alt": "Macri, the free screen recorder for Mac"} if url else {})}.items()]
     head.append('<meta name="twitter:card" content="summary_large_image">')
-    if verification:
+    if verification and not page["slug"]:
         head.append(f'<meta name="google-site-verification" content="{html.escape(verification)}">')
     if not missing:
         head.append(f'<script type="application/ld+json">{graph(page, titles)}</script>')
@@ -101,9 +107,11 @@ def render(page, titles, layout):
     cta = (web / "cta.html").read_text()
     text = layout.replace("{{head}}", "\n".join(head)).replace("{{nav}}", links).replace("{{body}}", body).replace("{{cta}}", cta)
     text = conditions(text)
+    text = re.sub(r"{{#checksum}}(.*?){{/checksum}}", r"\1" if checksum else "", text, flags=re.S)
     text = re.sub(r"{{picture (.*?)}}", picture, text)
-    file = github + "/releases/latest/download/Macri.dmg" if github else "{{root}}downloads/Macri.dmg"
-    for k, v in {"file": file, "download": download, "github": github, "version": version, "size": size, "checksum": checksum, "root": base}.items():
+    download_dir = "{{root}}downloads/" if archive.exists() else download_origin + "/downloads/"
+    file = download_dir + "Macri.dmg"
+    for k, v in {"file": file, "download_dir": download_dir, "download": download, "github": github, "version": version, "size": size, "checksum": checksum, "root": base}.items():
         text = text.replace("{{" + k + "}}", v)
     left = re.findall(r"{{.*?}}", text)
     if left:
@@ -111,9 +119,13 @@ def render(page, titles, layout):
     return text
 
 
-archive, sums = root / "dist/Macri.dmg", root / "dist/CHECKSUMS"
+archive = root / "dist/Macri.dmg"
+# GitHub Pages builds without a local DMG use the official site's download.
+download_origin = url if archive.exists() else config["url"].rstrip("/")
 size = f"{archive.stat().st_size / 1e6:.1f} MB" if archive.exists() else "under 5 MB"
-checksum = sums.read_text().split()[0] if sums.exists() else ""
+checksum = hashlib.sha256(archive.read_bytes()).hexdigest() if archive.exists() else ""
+if not checksum and not download_origin:
+    sys.exit("Provide dist/Macri.dmg or configure the download site URL.")
 pages = [read(p) for p in sorted((web / "pages").rglob("*.html"))]
 titles = {p["slug"]: p.get("name", p["title"]) for p in pages}
 for key in ("title", "description"):
@@ -123,21 +135,26 @@ for key in ("title", "description"):
 if out.exists():
     shutil.rmtree(out)
 shutil.copytree(web / "static", out / "static")
+shutil.copy(web / "static/favicon.ico", out / "favicon.ico")
 shutil.copy(web / "style.css", out / "static")
 shutil.copy(web / "stage.js", out / "static")
 shutil.copy(root / "assets/face.svg", out / "static")
 icon = (root / "assets/icon.svg").read_text().replace('viewBox="0 0 1024 1024" width="1024" height="1024"', 'viewBox="100 100 824 824"')
 (out / "static/icon.svg").write_text(icon)
-layout = (web / "layout.html").read_text()
+css_v = hashlib.sha256((web / "style.css").read_bytes()).hexdigest()[:8]
+js_v = hashlib.sha256((web / "stage.js").read_bytes()).hexdigest()[:8]
+layout = (web / "layout.html").read_text().replace("static/style.css", f"static/style.css?v={css_v}")
 for p in pages:
     missing = p["slug"] == "404/"
     target = out / ("404.html" if missing else p["slug"] + "index.html")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(render(p, titles, layout))
+    rendered = render(p, titles, layout).replace("static/stage.js", f"static/stage.js?v={js_v}")
+    target.write_text(rendered)
 (out / ".nojekyll").touch()
-if archive.exists() and not github:
+if archive.exists():
     (out / "downloads").mkdir()
     shutil.copy(archive, out / "downloads")
+    (out / "downloads/CHECKSUMS").write_text(f"{checksum}  Macri.dmg\n")
 if url:
     listed = "".join(f"<url><loc>{url}/{p['slug']}</loc><lastmod>{updated}</lastmod></url>" for p in pages if p["slug"] != "404/")
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{listed}</urlset>')

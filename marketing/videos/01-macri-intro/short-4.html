@@ -1,0 +1,293 @@
+<!doctype html><meta charset="utf-8"><title>Macri intro</title>
+<style>
+@font-face{font-family:Head;src:url(assets/Geist.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{overflow:hidden;font-family:Head,system-ui,sans-serif;color:#fff;background:#110d22;letter-spacing:-.02em}
+.scene,.fill{position:absolute;inset:0;overflow:hidden}.a{position:absolute;left:0;top:0}
+.win{position:absolute;overflow:hidden;border-radius:26px;box-shadow:0 0 0 1.5px #ffffff30,0 50px 110px -20px #05030ccc;background:#17122b}
+.world{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0}.world>img{position:absolute;inset:0;width:1440px;height:810px}
+.blob{position:absolute;border-radius:50%;filter:blur(120px)}
+.cap{position:absolute;text-align:center;font-weight:650;line-height:1.22;z-index:50}
+.key{display:inline-grid;place-items:center;background:linear-gradient(#fff,#e4dfff);color:#1b1440;border-radius:24px;font-weight:650;box-shadow:0 12px 0 #a99fe0,0 34px 50px -10px #0009}
+.chip{position:absolute;display:flex;align-items:center;gap:16px;background:#fff;color:#1b1440;border-radius:20px;padding:16px 26px;font-weight:650;font-size:32px;white-space:nowrap;box-shadow:0 24px 50px -12px #05030c99}
+.pill{position:absolute;overflow:hidden}
+svg{overflow:visible;display:block}
+</style>
+<body><div id="stage" class="fill"></div><script src="data.js"></script>
+<script>
+const W = innerWidth, H = innerHeight, P = H > W, CX = W / 2;
+const pick = (l, p) => P ? p : l;
+const $ = (html, parent) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const e = t.content.firstChild; parent.append(e); return e; };
+const stage = document.getElementById('stage');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
+const out = (x) => 1 - Math.pow(1 - clamp(x), 4), io = (x) => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const spring = (x) => x <= 0 ? 0 : 1 - Math.exp(-7 * x) * Math.cos(9.5 * x);
+const p = (t, from, len) => clamp((t - from) / len);
+const css = (e, o) => { for (const k in o) e.style[k] = o[k]; return e; };
+// Keyframes: [[time, a, b, ...], ...], eased between neighbours. Each move ends at its time.
+const keys = (list, t, len = .9) => {
+  let v = list[0].slice(1);
+  for (const [at, ...to] of list.slice(1)) { const k = io(p(t, at, len)); if (k > 0) v = v.map((x, i) => mix(x, to[i], k)); }
+  return v;
+};
+// In and out for one element. Sits at x, y (its centre).
+const at = (e, x, y, t, a, b = 999, { s = 1, dy = 40, r = 0, len = .5 } = {}) => {
+  const k = spring(p(t, a, 1.2) * 1.2), bye = io(p(t, b, .3));
+  const on = t >= a && bye < 1;
+  css(e, { visibility: on ? 'visible' : 'hidden', opacity: clamp((t - a) / .18) * (1 - bye), transform: `translate(${x}px,${y}px) translate(-50%,-50%) translateY(${(1 - k) * dy + bye * -dy}px) rotate(${r}deg) scale(${s * mix(.86, 1, k) * (1 - bye * .08)})` });
+};
+
+const scenes = [];
+// Every scene uses the time of the voice, so t is the same number everywhere.
+const scene = (from, to, bg, build, join) => { const el = $(`<div class="scene" style="background:${bg}"></div>`, stage); scenes.push({ from, to, el, join, draw: build(el) }); };
+const blobs = (el, list) => { const b = list.map(([c, x, y, s]) => [$(`<div class="blob" style="width:${s}px;height:${s}px;background:${c}"></div>`, el), x * W, y * H, s]);
+  return (t) => b.forEach(([e, x, y, s], i) => { e.style.transform = `translate(${x - s / 2 + Math.sin(t * .4 + i * 2) * 70}px,${y - s / 2 + Math.cos(t * .34 + i * 1.7) * 60}px)`; }); };
+const DARK = 'linear-gradient(150deg,#241a57,#110d22 45%,#1d1027)', NIGHT = [['#4b38c8', .12, .1, 800], ['#8c2f55', .95, .9, 700]];
+
+/* The window: a 1440 x 810 screen seen through a camera */
+const BOX = pick({ x: 250, y: 56, w: 1420, h: 799 }, { x: 40, y: 520, w: 1000, h: 1000 });
+const BASE = Math.max(BOX.w / 1440, BOX.h / 810);
+const win = (el, imgs, box = BOX) => {
+  const w = $(`<div class="win" style="left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px"><div class="world">${imgs.map((n) => `<img src="assets/${n}.webp">`).join('')}</div></div>`, el);
+  const world = w.firstChild, im = Object.fromEntries(imgs.map((n, i) => [n, world.children[i]]));
+  return { el: w, world, im, box,
+    // Look at x, y (in screen points) with zoom z. The view never leaves the screen.
+    cam(x, y, z = 1) { const s = BASE * z, hw = box.w / s / 2, hh = box.h / s / 2; x = clamp(x, hw, 1440 - hw); y = clamp(y, hh, 810 - hh); this.s = s; this.ox = box.w / 2 - x * s; this.oy = box.h / 2 - y * s; world.style.transform = `translate(${this.ox}px,${this.oy}px) scale(${s})`; },
+    show(t, list, fade = .22) { list.forEach(([n, a], i) => { im[n].style.opacity = i ? p(t, a, fade) : 1; }); } };
+};
+const POINTER = '<path d="M3 4L36 26L22 28L30 43L21 47L14 32L4 41Z" fill="#181533" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>';
+const pointer = (parent, size = 34) => { const e = $(`<svg class="a" width="${size}" height="${size * 1.25}" viewBox="0 0 40 50" style="filter:drop-shadow(0 4px 5px #0007);z-index:20">${POINTER}</svg>`, parent), ring = $('<div class="a" style="width:80px;height:80px;margin:-40px;border-radius:50%;border:6px solid #ff6b63;z-index:19"></div>', parent);
+  return (t, path, clicks = [], show = [0, 999]) => { const [x, y] = keys(path, t, .75); let press = 0; css(ring, { opacity: 0 });
+    for (const c of clicks) { const k = p(t, c, .5); if (k > 0 && k < 1) css(ring, { opacity: 1 - k, transform: `translate(${x}px,${y}px) scale(${mix(.2, 1.2, out(k))})` }); if (Math.abs(t - c) < .12) press = 1; }
+    css(e, { opacity: Math.min(p(t, show[0], .2), 1 - p(t, show[1], .2)), transform: `translate(${x}px,${y}px) scale(${press ? .85 : 1})` }); }; };
+const lift = (el, src, [x, y, w, h], width, r, full = [1440, 810]) => { const k = width / w; return $(`<div class="a pill" style="width:${width}px;height:${h * k}px;border-radius:${r * k}px;box-shadow:0 0 0 2px #ffffff30,0 40px 80px -16px #05030ccc"><img src="assets/${src}.webp" style="position:absolute;width:${full[0] * k}px;height:${full[1] * k}px;left:${-x * k}px;top:${-y * k}px"></div>`, el); };
+let logos = 0;
+const LOGO = (n) => `<svg width="${n}" height="${n}" viewBox="100 100 824 824"><defs><linearGradient id="ti" x1="180" y1="100" x2="844" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6a55ff"/><stop offset=".55" stop-color="#3a22b8"/><stop offset="1" stop-color="#1c0f5e"/></linearGradient><radialGradient id="gl" cx="716" cy="330" r="430" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff7a6b" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a6b" stop-opacity="0"/></radialGradient><linearGradient id="fo" x1="308" y1="352" x2="512" y2="604" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8f7dff"/><stop offset="1" stop-color="#e3ddff"/></linearGradient><linearGradient id="do" x1="650" y1="250" x2="780" y2="390" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a7a"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="188" fill="url(#ti)"/><rect x="100" y="100" width="824" height="824" rx="188" fill="url(#gl)"/><rect x="104" y="104" width="816" height="816" rx="184" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="8"/><g fill="none" stroke-width="112" stroke-linecap="round"><path class="s" pathLength="1" d="M308 352L512 604" stroke="url(#fo)"/><path class="s" pathLength="1" d="M308 716V352" stroke="#fff"/><path class="s" pathLength="1" d="M512 604L716 502V716" stroke="#fff" stroke-linejoin="round"/></g><circle class="dot" cx="716" cy="330" r="68" fill="url(#do)"/></svg>`;
+const logo = (el, n) => { const k = ++logos, e = $(`<div class="a">${LOGO(n).replace(/(id="|#)(ti|gl|fo|do)\b/g, `$1$2${k}x`)}</div>`, el), s = [...e.querySelectorAll('.s')], dot = e.querySelector('.dot');
+  return Object.assign(e, { draw(t, a) { [[1, 0], [0, .2], [2, .4]].forEach(([i, d]) => { const k = io(p(t, a + d, .4)); css(s[i], { strokeDasharray: '1 2', strokeDashoffset: 1 - k, opacity: k > 0 ? 1 : 0 }); }); const k = spring(p(t, a + .85, 1) * 1.1); css(dot, { opacity: k > 0 ? 1 : 0, transform: `translateY(${(1 - k) * -190}px)` }); } }); };
+const center = (e, x, y, s = 1, o = 1) => css(e, { transform: `translate(${x}px,${y}px) translate(-50%,-50%) scale(${s})`, opacity: o, visibility: o > 0 ? 'visible' : 'hidden' });
+const text = (el, s, size, color = '#fff', extra = '') => $(`<div class="a" style="font-size:${size}px;font-weight:700;white-space:nowrap;letter-spacing:-.04em;line-height:1.05;text-align:center;color:${color};${extra}">${s}</div>`, el);
+const MY = pick(455, 1000); // middle of the picture area
+const TY = pick(455, 860); // middle for words: phones cover the lower third
+const paywall = (el) => $(`<div class="a" style="width:600px;padding:44px;border-radius:30px;background:#fff;color:#20242c;box-shadow:0 50px 120px #000a"><b style="font-size:42px">Upgrade to export</b><div style="font-size:25px;color:#667;margin:10px 0 26px">Your free plan ends here.</div><div style="display:flex;justify-content:space-between;border:3px solid #d5d9e2;border-radius:16px;padding:20px 24px;font-size:27px;font-weight:600"><span>Premium</span><span>Every month</span></div>${['Card number', 'Name on card'].map((x) => `<div style="border:2px solid #d5d9e2;border-radius:14px;margin-top:16px;padding:18px 24px;font-size:24px;color:#99a">${x}</div>`).join('')}<div style="margin-top:22px;background:#20242c;color:#fff;text-align:center;font-size:28px;font-weight:650;padding:20px;border-radius:16px">Pay now</div></div>`, el);
+const stamp = (el) => $(`<div class="a" style="width:${pick(1500, 1250)}px;text-align:center;font-size:${pick(150, 118)}px;font-weight:800;letter-spacing:.04em;color:#ffffffe6;-webkit-text-stroke:3px #20242c55;text-shadow:0 6px 30px #0006">WATERMARK</div>`, el);
+
+/* 1. The problem. A drawn editor that belongs to nobody. */
+scene(0, 12, 'linear-gradient(#2a2d34,#15171b)', (el) => {
+  const w = win(el, []); w.world.innerHTML = `<div class="fill" style="background:#24272e"></div><div class="a" style="left:30px;top:24px;font-size:24px;color:#aeb4c0;font-weight:600">my video, final version 7</div><div class="a" id="ex" style="left:1255px;top:14px;background:#4b84f0;font-size:25px;font-weight:650;padding:11px 32px;border-radius:12px">Export</div><img src="assets/report.webp" style="left:250px;top:78px;width:940px;height:529px;border-radius:10px;inset:auto;left:250px;top:78px">${[0, 1, 2].map((r) => `<div class="a row" style="top:${640 + r * 52}px;left:30px;width:1380px;height:42px"></div>`).join('')}<div class="a" id="ph" style="top:630px;height:166px;width:4px;background:#fff"></div>`;
+  const rows = [...w.world.querySelectorAll('.row')].map((r, i) => Array.from({ length: 9 }, () => $(`<div class="a" style="height:42px;border-radius:9px;background:${['#5d6675', '#4d7a68', '#7a5d4d'][i]}"></div>`, r)));
+  const ph = w.world.querySelector('#ph'), ex = w.world.querySelector('#ex'), move = pointer(w.world, 40);
+  const rec = $('<div class="chip" style="left:0;top:0;background:#e5484d;color:#fff;font-size:40px"><span style="width:26px;height:26px;border-radius:50%;background:#fff"></span><span></span></div>', el);
+  const good = $('<div class="chip" style="left:0;top:0;font-size:44px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1f9d61" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Looks right</div>', el);
+  const shade = $('<div class="fill" style="background:#0b0c0fb8"></div>', w.el), pay = paywall(el), mark = stamp(w.el);
+  return (t) => {
+    const edit = p(t, 1.5, 1.6); // the hour of editing, in a second and a half
+    rows.forEach((r, i) => r.forEach((c, j) => { const n = Math.floor(edit * 8), on = j <= Math.max(0, n - i), a = j ? 1 : 0, wd = 1380 / Math.max(1, n - i + 1); const sh = Math.sin(j * 7 + n * 3 + i) * 16; css(c, { opacity: on ? 1 : 0, left: `${clamp(j * wd + sh * a, 0, 1380)}px`, width: `${Math.max(20, wd - 8 - sh * a)}px` }); }));
+    ph.style.left = `${30 + (t < 3.2 ? edit * 1200 : 1200)}px`;
+    const c = keys([[0, 720, 405, 1], [4.9, pick(1100, 1210), 170, pick(1.35, 1.1)], [6.1, 720, 340, 1], [7.7, 720, 340, pick(1.3, 1.05)]], t); w.cam(...c);
+    move(t, [[0, 700, 500], [1.5, 420, 700], [2.2, 980, 720], [4.6, 1320, 44]], [5.7], [1.3, 6.4]);
+    ex.style.transform = `scale(${Math.abs(t - 5.7) < .12 ? .93 : 1})`;
+    rec.lastChild.textContent = t < 1.45 ? '0:0' + Math.floor(1 + t * 5) : ['0:12:40', '0:34:05', '0:51:30', '1:00:00'][clamp(Math.floor((t - 1.5) / .4), 0, 3)];
+    rec.style.background = t < 1.45 ? '#e5484d' : '#20242c';
+    at(rec, CX, MY + pick(20, 0), t, -1, 3.1); at(good, CX, MY + pick(20, 0), t, 3.55, 4.8);
+    shade.style.opacity = p(t, 6.4, .2) * (1 - p(t, 7.8, .2)); at(pay, CX, MY, t, 6.45, 7.8, { dy: -240, s: pick(1, 1.25) });
+    const k = p(t, 9.25, .22); css(mark, { opacity: k, transform: `translate(${BOX.w / 2}px,${BOX.h / 2}px) translate(-50%,-50%) rotate(-24deg) scale(${mix(2.6, 1, out(k))})` });
+    w.el.style.transform = t > 9.3 && t < 9.7 ? `translate(${Math.sin(t * 90) * 9 * (9.7 - t) * 2.5}px,0)` : '';
+  };
+});
+
+/* 2. Meet Macri */
+scene(11.75, 20.1, DARK, (el) => {
+  const bg = blobs(el, NIGHT), tile = logo(el, 300), name = text(el, 'Macri', 210), sub = text(el, pick('Free screen recorder and video editor for Mac', 'Free screen recorder<br>and video editor<br>for Mac'), pick(62, 78), '#d9d3f5');
+  const no = ['Subscription', 'Watermark', 'Account'].map((x) => { const e = text(el, x, pick(76, 92)); e.append(Object.assign(document.createElement('i'), { style: 'position:absolute;left:-14px;right:-14px;top:54%;height:9px;border-radius:9px;background:#ff6b63;transform-origin:0 50%' })); return e; });
+  return (t) => {
+    bg(t); tile.draw(t, 12.65);
+    const s = io(p(t, 13.75, .7)), pop = spring(p(t, 12.35, 1.2) * 1.2), up = io(p(t, 16.75, .6));
+    const y = P ? mix(TY - 60, TY - 100, s) : mix(MY, MY - 200, up), x = P ? CX : mix(CX, CX - 270, s);
+    center(tile, x, y - (P ? s * 130 : 0), pop * mix(1.25, pick(.92, .74), s), t > 12.35 ? 1 : 0);
+    center(name, P ? CX : CX + 160 + (1 - s) * 80, P ? y + 65 : y, pick(1, .8), s);
+    at(sub, CX, y + pick(260, 280), t, 14.4, 16.75);
+    no.forEach((e, i) => { const a = [17.0, 17.9, 19.25][i]; at(e, P ? CX : CX + (i - 1) * 520, P ? TY + 130 + i * 125 : MY + 110, t, a); e.lastChild.style.transform = `scaleX(${io(p(t, a + .3, .3))})`; });
+  };
+});
+
+/* 3. Record */
+const BAR = [345, 726, 750, 70], HUD = [[297, 125, 266, 52], [302, 125, 256, 52], [44, 62, 772, 116]];
+scene(19.6, 30.75, DARK, (el) => {
+  const bg = blobs(el, NIGHT), w = win(el, ['bar-screen', 'bar-window', 'bar-area', 'bar-mic', 'bar-sound', 'bar-camera']), move = pointer(w.world, 26);
+  const all = $('<div class="a" style="border:7px solid #8577ff;border-radius:14px;box-shadow:0 0 0 2000px #110d2255"></div>', w.world);
+  const face = $('<img class="a" src="assets/face.svg" style="inset:auto;left:0;top:0;width:190px;height:190px;border-radius:50%;object-fit:cover;box-shadow:0 14px 34px #1b0a4a80">', w.world);
+  const lanes = [['Screen', '#6f7bff'], ['Microphone', '#46b06b'], ['Mac sound', '#e0a03a'], ['Camera', '#d9516a']].map(([n, c], j) => $(`<div class="a" style="width:${pick(1120, 900)}px;height:${pick(104, 124)}px;border-radius:24px;background:${c};display:flex;align-items:center;gap:30px;padding:0 34px;box-shadow:0 30px 60px -18px #05030ccc"><b style="font-size:36px;width:230px">${n}</b><div style="flex:1;display:flex;align-items:center;gap:5px;height:70%">${Array.from({ length: pick(64, 42) }, (_, i) => `<u style="flex:1;border-radius:4px;background:#ffffffb8;height:${j === 0 || j === 3 ? 62 : 10 + 88 * (j === 1 ? PEAKS[(i * 2 + 4) % 240] : Math.abs(Math.sin(i * .9) * Math.cos(i * .31)))}%"></u>`).join('')}</div></div>`, el));
+  return (t) => {
+    bg(t);
+    w.show(t, [['bar-screen', 0], ['bar-window', 23.9], ['bar-area', 24.95], ['bar-mic', 26.35], ['bar-sound', 27.45], ['bar-camera', 28.75]], .1);
+    const c = keys([[0, 720, 760, pick(1.75, 1.06)], [22.3, 720, 500, 1], [25.3, pick(780, 720), 740, pick(1.7, 1.06)], [28.0, pick(860, 960), 560, pick(1.15, 1)]], t); w.cam(...c);
+    move(t, [[0, 1000, 640], [21.6, 412, 768], [23.4, 480, 768], [24.4, 545, 768], [25.6, 628, 768], [26.8, 697, 768], [28.0, 766, 768]], [22.75, 23.95, 24.95, 26.35, 27.45, 28.75]);
+    const r = keys(pick([[0, 6, 6, 1428, 798], [23.9, 520, 130, 860, 470], [24.95, 560, 250, 540, 330]], [[0, 321, 6, 798, 798], [23.9, 400, 130, 640, 480], [24.95, 520, 280, 420, 300]]), t, .4), on = p(t, 22.8, .2) * (1 - p(t, 25.4, .3));
+    css(all, { left: r[0] + 'px', top: r[1] + 'px', width: r[2] + 'px', height: r[3] + 'px', opacity: on, borderStyle: t > 24.95 ? 'dashed' : 'solid' });
+    css(face, { transform: `translate(${pick(1200, 1130)}px,${pick(480, 420)}px) scale(${spring(p(t, 28.8, 1) * 1.1)})`, opacity: t > 28.8 ? 1 : 0 });
+    const g = io(p(t, 29.25, .4)); css(w.el, { opacity: 1 - g * .82, transform: `scale(${1 - g * .06})` });
+    lanes.forEach((e, i) => at(e, CX, MY + (i - 1.5) * pick(132, 158), t, 29.3 + i * .12));
+  };
+});
+scene(30.5, 40.2, 'linear-gradient(150deg,#5a45e8,#8d4396 58%,#d85a68)', (el) => {
+  const four = text(el, '4K', pick(430, 440)), fps = text(el, '60<span style="font-size:.36em;letter-spacing:-.02em"> fps</span>', pick(430, 400));
+  const huds = ['hud-recording', 'hud-paused'].map((n, i) => lift(el, n, HUD[i], pick(1100, 940), 26, [860, 180]));
+  const caps = [['R', 'Record'], ['P', 'Pause'], ['D', 'Draw']].map(([k, n]) => $(`<div class="a" style="display:grid;justify-items:center;gap:34px;font-size:46px;font-weight:650"><div style="display:flex;gap:18px">${['⌃', '⌥', k].map((x) => `<span class="key" style="width:128px;height:128px;font-size:60px;font-family:system-ui">${x}</span>`).join('')}</div>${n}</div>`, el));
+  const w = win(el, ['report', 'bar-camera']), line = $('<div class="a" style="width:8px;height:100%;background:#fff;z-index:9"></div>', w.el), tags = ['Your screen', 'Your video'].map((x) => $(`<div class="chip" style="left:0;top:0">${x}</div>`, el));
+  return (t) => {
+    at(four, P ? CX : CX - 420, P ? TY - 130 : MY, t, 31.75, 34.1); at(fps, P ? CX : CX + 330, P ? TY + 220 : MY, t, 33.05, 34.1);
+    at(huds[0], CX, MY, t, 34.3, 99); at(huds[1], CX, MY, t, 34.3, 99);
+    const pause = t > 34.85 && t < 35.35; huds[0].style.opacity = t > 34.3 && t < 35.75 && !pause ? 1 - p(t, 35.55, .2) : 0; huds[1].style.opacity = pause ? 1 : 0;
+    caps.forEach((e, i) => { at(e, P ? CX : CX + (i - 1) * 560, P ? TY + (i - 1) * 250 + 10 : MY, t, 35.85 + i * .22, 37.95); e.querySelectorAll('.key').forEach((k) => { const d = Math.abs(t - (36.75 + i * .35)) < .13; css(k, { transform: d ? 'translateY(9px)' : '', boxShadow: d ? '0 3px 0 #a99fe0' : '' }); }); });
+    const a = p(t, 37.9, .3), x = io(p(t, 38.7, .9)); css(w.el, { opacity: a }); w.cam(720, 700, pick(1.1, 1)); w.im['bar-camera'].style.opacity = 1;
+    const cut = (BOX.w * x - w.ox) / w.s; w.im['bar-camera'].style.clipPath = `inset(0 0 0 ${clamp(cut, 0, 1440)}px)`; css(line, { transform: `translateX(${BOX.w * x - 4}px)`, opacity: x > 0 && x < 1 ? 1 : 0 });
+    at(tags[0], CX, BOX.y + 70, t, 38, 39.05); at(tags[1], CX, BOX.y + 70, t, 39.2);
+  };
+});
+
+/* 4. Auto zoom */
+scene(39.95, 45.2, 'linear-gradient(135deg,#4632c8,#a34f9a 60%,#ff8e9c)', (el) => {
+  const w = win(el, ['report']), move = pointer(w.world, 34), face = $(`<img class="a" src="assets/face.svg" style="width:220px;height:220px;border-radius:50%;object-fit:cover;box-shadow:0 20px 50px #1b0a4a90;left:${BOX.x + BOX.w - 190}px;top:${BOX.y + BOX.h - 190}px">`, el);
+  return (t) => { const [x, y, z] = keys([[0, pick(720, 960), 405, 1], [42.95, 1296, 75, 2.5]], t, 1); w.cam(x, y, z); move(t, [[0, 700, 600], [41.2, 1296, 78]], [42.35]); };
+});
+const TL = 500; // the timeline starts here in the editor
+scene(44.95, 51.3, DARK, (el) => {
+  const bg = blobs(el, NIGHT), w = win(el, ['ed-zoom', 'ed-zoom-long', 'ed-zoom-follow']), move = pointer(w.world, 24), g = win(el, ['report']);
+  const svg = $('<svg class="a" width="1440" height="810" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ff6b63" stroke-dasharray="1 15" opacity=".8"/><path stroke="#6550f0"/></svg>', g.world), arrow = pointer(g.world, 44);
+  const f = (k) => [mix(330, 1260, k), 470 + Math.sin(k * Math.PI * 1.5) * -190], N = 60, smooth = Array.from({ length: N + 1 }, (_, i) => f(i / N)), rough = smooth.map(([x, y], i) => [x + Math.sin(i * 12.9) * 13, y + Math.cos(i * 7.7) * 34]);
+  const line = (a) => 'M' + a.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L');
+  return (t) => {
+    bg(t); w.show(t, [['ed-zoom', 0], ['ed-zoom-long', 46.75], ['ed-zoom-follow', 48.2]], .3);
+    w.cam(...keys([[0, pick(470, 440), 660, pick(1.9, 1.3)], [47.5, 1250, 190, pick(1.9, 1.35)]], t));
+    move(t, [[0, 420, 690], [45.6, 505, 693], [46.6, 660, 693], [47.55, 1092, 73]], [45.9, 48.15]);
+    const on = p(t, 49.0, .3); g.el.style.opacity = on; g.cam(pick(720, 800), 420, 1);
+    const k = io(p(t, 49.4, 1.5)); svg.children[0].setAttribute('d', line(rough)); svg.children[1].setAttribute('d', line(smooth.slice(0, Math.max(2, Math.round(k * N) + 1))));
+    arrow(t, [[0, ...f(k)]]);
+  };
+});
+
+/* 5. Draw */
+scene(51.05, 63.35, 'linear-gradient(150deg,#e8e2ff,#ffe3e0)', (el) => {
+  const w = win(el, ['customers']), tool = lift(el, 'hud-drawing', HUD[2], pick(980, 940), 26, [860, 180]);
+  const svg = $(`<svg class="a" width="1440" height="810" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#ff3b30" stroke-width="9"><path data-t="52.1,.5,52.6" pathLength="1" d="M1185 68c60-34 200-32 208 14s-70 62-140 58-110-40-68-72"/><path data-t="54.95,.6,59.3" pathLength="1" d="M310 238c30-14 40 10 66 0s34-12 60-4 30 6 40-2"/><path data-t="55.95,.6,59.3" pathLength="1" d="M590 301H885" stroke="#ffd60a" stroke-opacity=".45" stroke-width="40"/><g data-g="56.7,59.3"><path data-t="56.7,.4,59.3" pathLength="1" d="M812 556L948 446"/><path data-t="57,.2,59.3" pathLength="1" d="M902 442L952 442L950 494"/></g><path data-t="57.75,.6,59.3" pathLength="1" d="M296 368H905V448H296Z" stroke="#1b66e8"/></svg>`, w.world);
+  const paths = [...svg.querySelectorAll('path')], nums = [[296, 368, 1], [806, 564, 2]].map(([x, y, n]) => $(`<div class="a" style="width:58px;height:58px;margin:-29px;border-radius:50%;background:#ff3b30;display:grid;place-items:center;font-size:32px;font-weight:700;left:${x}px;top:${y}px">${n}</div>`, w.world));
+  const spot = $('<div class="a" style="left:292px;top:148px;width:1110px;height:92px;border-radius:26px;box-shadow:0 0 0 2000px #110d22b8"></div>', w.world);
+  const blur = $(`<div class="a" style="left:588px;top:150px;width:320px;height:540px;border-radius:16px;backdrop-filter:blur(13px);background:#f3f5f933"></div>`, w.world), move = pointer(w.world, 34);
+  return (t) => {
+    w.cam(...keys([[0, 1200, 150, pick(1.35, 1.1)], [54.3, pick(780, 680), 340, pick(1.12, 1)], [57.5, pick(720, 680), 400, 1], [59.4, pick(720, 700), 300, 1], [61.4, pick(700, 640), 420, pick(1.15, 1)]], t));
+    paths.forEach((e) => { const [a, l, b] = e.dataset.t.split(',').map(Number), k = io(p(t, a, l)); css(e, { strokeDasharray: '1 2', strokeDashoffset: 1 - k, opacity: k > 0 ? 1 - p(t, b, .25) : 0 }); });
+    nums.forEach((e, i) => css(e, { transform: `scale(${spring(p(t, 58.5 + i * .3, 1) * 1.1)})`, opacity: t > 58.5 + i * .3 ? 1 - p(t, 59.3, .25) : 0 }));
+    spot.style.opacity = p(t, 60.1, .35) * (1 - p(t, 61.45, .3)); css(blur, { opacity: t > 61.65 ? 1 : 0, clipPath: `inset(0 0 ${(1 - io(p(t, 61.7, .7))) * 100}% 0)` });
+    move(t, [[0, 1190, 70], [54.4, 476, 232], [55.8, 885, 301], [56.6, 952, 442], [57.6, 905, 448], [58.4, 806, 564], [59.6, 1000, 230], [61.5, 910, 690]], [], [51, 62.9]);
+    at(tool, CX, BOX.y + BOX.h - pick(80, 90), t, 52.7, 59.5);
+  };
+});
+scene(63.1, 66.2, DARK, (el) => {
+  const bg = blobs(el, NIGHT), w = win(el, ['ed-mark', 'ed-mark-moved']), move = pointer(w.world, 28);
+  return (t) => { bg(t); w.show(t, [['ed-mark', 0], ['ed-mark-moved', 65.05]], .35); w.cam(...keys([[0, 720, 405, 1], [63.7, 620, 230, pick(1.6, 1.15)]], t)); move(t, [[0, 700, 420], [63.8, 545, 270], [64.95, 690, 175]], [64.6]); };
+});
+
+/* 6. Edit */
+scene(65.95, 73.0, DARK, (el) => {
+  const bg = blobs(el, NIGHT), w = win(el, ['ed-plain', 'ed-split', 'ed-trim', 'ed-move', 'ed-speed']), tags = [['Split', 68.45, 69.5], ['Trim', 69.5, 70.25], ['Reorder', 70.25, 71.3], ['Speed', 71.5, 99]].map(([n, a, b]) => [$(`<div class="chip" style="left:0;top:0;font-size:64px;background:#6550f0;color:#fff;padding:22px 46px">${n}</div>`, el), a, b]);
+  return (t) => { bg(t); w.show(t, [['ed-plain', 0], ['ed-split', 68.6], ['ed-trim', 69.7], ['ed-move', 70.5], ['ed-speed', 71.9]], .25);
+    w.cam(...keys([[0, 720, 405, 1], [68.05, 720, 665, pick(1.32, 1.02)], [69.4, pick(700, 700), 665, pick(1.6, 1.15)], [71.4, 1150, 665, pick(1.6, 1.15)]], t));
+    tags.forEach(([e, a, b]) => at(e, CX, BOX.y + pick(150, 260), t, a, b)); };
+});
+scene(72.75, 77.4, 'linear-gradient(150deg,#1c1548,#110d22)', (el) => {
+  const bg = blobs(el, [['#2f7d52', .15, .9, 700], ['#4b38c8', .9, .1, 700]]), n = 150, bw = pick(10, 6), wd = pick(1500, 960), quiet = PEAKS.slice(0, n).map((v, i) => { let q = 0; for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) q += PEAKS[j] < .06; return v < .06 && q >= 3; });
+  const bars = quiet.map((q) => $(`<div class="a" style="width:${bw * .62}px;border-radius:9px"></div>`, el)), kept = quiet.map((q, i) => quiet.slice(0, i).filter((x) => !x).length), total = quiet.filter((x) => !x).length;
+  const grain = Array.from({ length: n }, (_, i) => .1 + .13 * Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1));
+  const tag = [['Cut pauses', 73.4, 75.0], ['Clean voice', 75.1, 99]].map(([x, a, b]) => [$(`<div class="chip" style="left:0;top:0;font-size:46px;background:#6550f0;color:#fff;padding:22px 40px">${x}</div>`, el), a, b]);
+  return (t) => { bg(t); const c = io(p(t, 74.35, .6)), noise = p(t, 75.05, .25) * (1 - io(p(t, 76.1, .7)));
+    bars.forEach((b, i) => { const x0 = i / (n - 1), x1 = kept[i] / (total - 1), h = Math.max(PEAKS[i], .02) + (quiet[i] ? 0 : 0) + noise * grain[i]; const hh = Math.max(10, h * pick(430, 520));
+      css(b, { height: hh + 'px', background: noise > .02 && PEAKS[i] < grain[i] * noise ? '#ff8d78' : quiet[i] ? (t > 73.7 ? '#ff6b63' : '#57508a') : '#6fdc9a', opacity: quiet[i] ? 1 - c : 1, transform: `translate(${CX - wd / 2 + mix(x0, x1, c) * wd}px,${MY + 60 - hh / 2}px)` });
+      if (quiet[i] && t > 73.7) b.style.height = mix(10, 200, out(p(t, 73.7, .25))) * 1 + 'px', b.style.transform = `translate(${CX - wd / 2 + mix(x0, x1, c) * wd}px,${MY + 60 - mix(10, 200, out(p(t, 73.7, .25))) / 2}px)`; });
+    tag.forEach(([e, a, b]) => at(e, CX, pick(150, 620), t, a, b, { s: Math.abs(t - a - .25) < .1 ? .94 : 1 })); };
+});
+scene(77.1, 86.2, DARK, (el) => {
+  const bg = blobs(el, NIGHT), w = win(el, ['ed-captions', 'ed-music', 'ed-keys']), files = [['Import SRT', 79.6], ['Export SRT', 80.3]].map(([n, a]) => [$(`<div class="chip" style="left:0;top:0;font-size:42px">${n}</div>`, el), a]);
+  const fade = $(`<div class="a" style="background:#17122b;border-radius:28px;padding:44px 50px;box-shadow:0 0 0 2px #ffffff30,0 40px 80px -16px #05030ccc"><svg width="${pick(1000, 800)}" height="230" viewBox="0 0 1100 300" preserveAspectRatio="none"><path d="M0 300L170 40H930L1100 300Z" fill="#46b06b" opacity=".35"/><path class="l" pathLength="1" d="M0 300L170 40H930L1100 300" fill="none" stroke="#8ff0b4" stroke-width="10" stroke-linecap="round"/></svg></div>`, el), l = fade.querySelector('.l');
+  const cap = [['⌘', 'C'], ['⌘', 'V']].map((k) => $(`<div class="a" style="display:flex;gap:16px">${k.map((x) => `<span class="key" style="width:130px;height:130px;font-size:64px;font-family:system-ui">${x}</span>`).join('')}</div>`, el));
+  return (t) => { bg(t); w.show(t, [['ed-captions', 0], ['ed-music', 82.2], ['ed-keys', 84.4]], .3);
+    w.cam(...keys([[0, 720, 405, 1], [77.9, 560, 275, pick(1.55, 1.2)], [79.2, 470, 690, pick(1.7, 1.2)], [82.0, 640, 700, pick(1.5, 1.1)], [84.3, 520, 210, pick(1.7, 1.2)]], t));
+    files.forEach(([e, a], i) => at(e, CX + (i ? 1 : -1) * pick(230, 240), MY - pick(270, 330), t, a, 81.7));
+    at(fade, CX, MY - pick(170, 240), t, 82.5, 84.2); css(l, { strokeDasharray: '1 2', strokeDashoffset: 1 - io(p(t, 82.9, 1.1)) });
+    cap.forEach((e, i) => at(e, CX + (i ? 1 : -1) * pick(210, 200), BOX.y + pick(120, 170), t, 84.75 + i * .35)); };
+});
+
+/* 7. Style: finished pictures from the export renderer */
+scene(85.85, 95.0, '#0d0a1c', (el) => {
+  const list = [['look-0', 0, ''], ['look-1', 87.65, 'Background'], ['look-2', 88.6, 'Corners'], ['look-3', 89.7, 'Shadow'], ['look-4', 90.95, 'Crop'], ['look-5', 92.4, 'Logo'], ['cam-1', 93.45, 'Camera'], ['cam-2', 94.15, 'Camera'], ['cam-3', 999, 'Camera']];
+  const w = win(el, list.map((x) => x[0])), glow = blobs(el, [['#4b38c8', .1, .5, 700], ['#c0508a', .9, .6, 700]]), sea = blobs(el, [['#2454e0', .1, .5, 800], ['#6bc3ff', .9, .6, 700]]), tags = list.slice(1, 7).map(([, a, n], i) => [$(`<div class="chip" style="left:0;top:0;font-size:40px">${n}</div>`, el), a, list[i + 2] && i < 5 ? list[i + 2][1] - .05 : 99]);
+  el.append(w.el); tags.forEach(([e]) => el.append(e));
+  return (t) => { glow(t); sea(t); [...el.querySelectorAll('.blob')].forEach((b, i) => { b.style.opacity = i < 2 ? p(t, 87.6, .4) * (1 - p(t, 90.9, .4)) : p(t, 90.9, .4); });
+    w.show(t, list, .28); w.cam(...(P ? keys([[0, 800, 405, 1], [89, 1000, 405, 1], [92.2, 420, 405, 1], [93.1, 1050, 405, 1], [93.95, 420, 405, 1], [999, 1050, 405, 1]], t, .5) : [720, 405, 1 + p(t, 86, 9) * .03]));
+    tags.forEach(([e, a, b]) => at(e, CX, BOX.y + BOX.h - 60, t, P ? 999 : a, b)); };
+});
+
+/* 8. Export */
+scene(94.75, 100.7, DARK, (el) => {
+  const bg = blobs(el, NIGHT), w = win(el, ['ed-plain']), move = pointer(el, 50), sheets = [['export-mp4', 34, 356], ['export-gif', 99, 291]].map(([n, y, h]) => lift(el, n, [0, y, 430, h], pick(820, 900), 18, [430, 390]));
+  return (t) => { bg(t); w.cam(...keys([[0, 1200, 120, pick(1.5, 1.2)]], t)); const s = w.s, bx = BOX.x + w.ox + 1373 * s, by = BOX.y + w.oy + 27 * s;
+    const k = p(t, 96.45, .3); w.el.style.filter = k ? `blur(${k * 14}px) brightness(${1 - k * .4})` : '';
+    const sw = pick(820, 900) / 430; sheets.forEach((e) => at(e, CX, MY, t, 96.45)); sheets[0].style.opacity = p(t, 96.45, .18) * (1 - p(t, 99.35, .1)); sheets[1].style.opacity = p(t, 99.3, .1);
+    move(t, [[0, CX, MY], [95.4, bx, by], [98.6, CX + 95 * sw, MY - 66 * sw]], [96.2, 99.3]); el.append(...el.querySelectorAll(':scope>svg,:scope>.a:not(.pill)')); };
+});
+scene(100.45, 108.2, 'linear-gradient(135deg,#4632c8,#a34f9a 60%,#ff8e9c)', (el) => {
+  const w = win(el, ['cam-1', 'ed-plain', 'library']), pay = paywall(el), mark = stamp(el), ok = $('<div class="a" style="width:210px;height:210px;border-radius:50%;background:#2fbf73;display:grid;place-items:center;box-shadow:0 30px 70px #0a3b2290"><svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 13l5 5L20 6"/></svg></div>', el), saved = $('<div class="chip" style="left:0;top:0;font-size:46px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1f9d61" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Edits saved</div>', el);
+  const fall = (e, t, a, b, r0) => { const k = p(t, b, .6); css(e, { visibility: t >= a && k < 1 ? 'visible' : 'hidden', opacity: p(t, a, .15), transform: `translate(${CX}px,${MY}px) translate(-50%,-50%) translateY(${k * k * H}px) rotate(${r0 + k * 26}deg) scale(${pick(1, 1.15)})` }); };
+  return (t) => { w.show(t, [['cam-1', 0], ['ed-plain', 103.75], ['library', 105.5]], .3); w.cam(...keys([[0, pick(720, 900), 405, 1], [103.7, 620, 400, 1], [105.4, pick(720, 600), pick(230, 400), pick(1.35, 1)]], t));
+    fall(pay, t, 100.4, 101.2, 0); fall(mark, t, 101.75, 102.35, -18);
+    at(ok, CX, MY, t, 103.0, 103.75); css(ok.querySelector('path'), { strokeDasharray: '1 2', strokeDashoffset: 1 - io(p(t, 103.05, .35)) }); at(saved, CX, MY, t, 104.2, 105.5); };
+});
+
+/* 9. Private */
+scene(107.85, 112.6, '#0b0817', (el) => {
+  const bg = blobs(el, [['#33268c', .5, .55, 900]]), mac = $(`<div class="a" style="width:900px"><div style="border:12px solid #8577ff;border-radius:34px 34px 0 0;height:540px;background:#17122b;padding:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-content:center">${'<img src="assets/look-3.webp" style="width:100%;border-radius:12px">'.repeat(6)}</div><div style="height:34px;margin:0 -80px;border-radius:0 0 40px 40px;background:#8577ff"></div></div>`, el), th = [...mac.querySelectorAll('img')];
+  const cloud = $('<svg class="a" width="330" height="230" viewBox="0 0 330 230" fill="none" stroke="#756d9c" stroke-width="12" stroke-linecap="round"><path d="M90 200h160a62 62 0 0 0 8-123A92 92 0 0 0 82 92a54 54 0 0 0 8 108z"/><path class="x" pathLength="1" stroke="#ff6b63" stroke-width="16" d="M40 20L290 215"/></svg>', el);
+  return (t) => { bg(t); const s = pick(1, .86), up = io(p(t, 110.0, .6)); center(mac, P ? CX : CX - up * 300, MY + (P ? up * 150 : 10), s * out(p(t, 107.9, .6)), 1); th.forEach((e, i) => { const k = spring(p(t, 108.5 + i * .1, 1) * 1.1); e.style.transform = `scale(${k})`; });
+    at(cloud, P ? CX : CX + 560, P ? MY - 330 : MY - 60, t, 110.15); css(cloud.querySelector('.x'), { strokeDasharray: '1 2', strokeDashoffset: 1 - io(p(t, 110.75, .35)), opacity: t > 110.75 ? 1 : 0 }); };
+}, 'fade');
+scene(112.35, 116.0, '#0b0817', (el) => {
+  const bg = blobs(el, [['#33268c', .5, .55, 900]]);
+  const code = ['/// Turns clicks into editable zoom blocks.', 'func autoZooms(_ clicks: [Focus]) -> [Zoom] {', '  var out = [Zoom]()', '  for c in clicks.sorted(by: { $0.t < $1.t }) {', '    let begin = max(0, c.t - 0.45)', '    let finish = min(limit, c.t + 2.2)', '    …'];
+  const card = $(`<div class="a" style="width:${pick(1200, 960)}px;border-radius:28px;background:#17122b;box-shadow:0 0 0 2px #ffffff26,0 50px 110px #000a;overflow:hidden"><div style="padding:26px 36px;font-size:${pick(32, 32)}px;font-weight:650;background:#ffffff12">github.com/irfan0072/macri</div><div style="padding:34px 36px 44px;font:500 ${pick(32, 28)}px/1.75 ui-monospace,Menlo,monospace;letter-spacing:0;white-space:pre">${code.map((l, i) => `<div style="color:${i ? '#d9d3f5' : '#8b83b5'}">${l.replace(/</g, '&lt;').replace(/\b(func|var|let|for|in)\b/g, '<span style="color:#ff8d86">$1</span>')}</div>`).join('')}</div></div>`, el), ls = [...card.lastChild.children];
+  return (t) => { bg(t); at(card, CX, MY, t, 112.4); ls.forEach((l, i) => { l.style.opacity = p(t, 112.9 + i * .22, .25); }); };
+}, 'fade');
+
+/* 10. The end */
+scene(115.75, 132, DARK, (el) => {
+  const bg = blobs(el, NIGHT), tile = logo(el, 300), name = text(el, 'Macri', pick(190, 210)), free = text(el, 'Free for personal use', pick(84, 92), '#d9d3f5'), os = text(el, 'macOS 15 or later', pick(52, 62), '#a99fff'), setup = lift(el, 'setup', [0, 0, 620, 560], pick(800, 880), 18, [620, 560]);
+  const link = text(el, 'macri.itflor.com', pick(172, 124)), btn = $('<div class="a" style="background:#6550f0;border-radius:30px;padding:32px 62px;font-size:54px;font-weight:650;white-space:nowrap;box-shadow:inset 0 2px #ffffff47,0 30px 70px #5a43e580">Download for Mac</div>', el), move = pointer(el, 56);
+  const rec = $('<div class="a" style="width:220px;height:220px;border-radius:50%;background:#ff5a58;box-shadow:0 0 0 14px #ffffff2b"></div>', el), small = text(el, 'Free for noncommercial use', pick(30, 34), '#a89fc9', 'letter-spacing:-.01em');
+  return (t) => { bg(t); tile.draw(t, 115.5);
+    const last = io(p(t, 128.75, .6)), hide = p(t, 119.95, .3) * (1 - last), y = P ? 760 : mix(MY - 120, MY - 130, last);
+    center(tile, P ? CX : CX - 260, P ? y - 130 : y, out(p(t, 115.8, .6)) * pick(.9, .74) * mix(1, .95, last), 1 - hide); center(name, P ? CX : CX + 160, P ? y + 70 : y, pick(1, .8), (1 - hide) * p(t, 116.0, .4));
+    at(free, CX, MY + pick(130, 0), t, 117.0, 119.95); at(os, CX, MY + pick(250, 120), t, 118.5, 119.95);
+    at(setup, CX, MY, t, 120.3, 122.3);
+    const [ly, ls] = keys([[0, MY - pick(70, 220), 1], [126.6, MY + pick(150, 30), pick(.62, .8)]], t, .6), lo = p(t, 123.75, .25) * (1 - p(t, 126.0, .25) * (1 - last)); center(link, CX, ly, ls * mix(.8, 1, spring(p(t, 123.75, 1.2) * 1.2)), lo);
+    at(btn, CX, MY + pick(130, -20) - (1 - io(p(t, 123.35, .45))) * 110, t, 122.45, 126.0, { s: Math.abs(t - 125.2) < .12 ? .95 : 1 }); move(t, [[0, CX + 500, MY + 420], [124.4, CX + 130, MY + pick(150, 0)]], [125.2], [123.6, 125.9]);
+    const grow = io(p(t, 128.35, .5)); css(rec, { visibility: t > 126.1 && t < 129.2 ? 'visible' : 'hidden', opacity: p(t, 126.1, .2) * (1 - p(t, 128.75, .3)), transform: `translate(${CX}px,${MY}px) translate(-50%,-50%) scale(${spring(p(t, 126.1, 1.2) * 1.2) * (Math.abs(t - 127.05) < .13 ? .84 : 1) * mix(1, 16, grow ** 3)})` });
+    center(small, CX, MY + pick(260, 130), 1, last); };
+});
+
+/* Captions: the words of the voice, lit as they are spoken */
+const cues = CUES;
+const capEls = cues.map((c, i) => { const e = $(`<div class="cap" style="${P ? 'left:70px;right:70px;top:290px;height:180px;font-size:68px;display:grid;align-content:center' : 'left:100px;right:100px;top:905px;font-size:58px'}"><div style="text-wrap:balance">${c.map((w) => `<span>${w.w}</span>`).join(' ')}</div></div>`, document.body); return { e, c, a: c[0].a - .12, b: Math.min(c[c.length - 1].b + .5, cues[i + 1] ? cues[i + 1][0].a - .12 : 999), s: [...e.querySelectorAll('span')] }; });
+// Big type already says these words.
+const hush = [[123.3, 126], [128.7, 999]];
+
+window.duration = 131.6;
+window.render = (t) => {
+  scenes.forEach(({ from, to, el, draw, join }, i) => { const on = t >= from && t < to; el.style.display = on ? 'block' : 'none'; if (!on) return; const k = i ? io(p(t, from, .42)) : 1;
+    el.style.opacity = join === 'fade' ? k : 1; el.style.clipPath = k < 1 && join !== 'fade' ? (i % 2 ? `circle(${k * Math.hypot(W, H) / 2 + 1}px at 50% 50%)` : `inset(0 0 0 ${(1 - k) * W}px)`) : 'none'; draw(t); });
+  const light = t > 51.27 && t < 63.34; // the pale drawing scene needs dark words
+  capEls.forEach(({ e, c, a, b, s }) => { const on = t >= a && t < b && !hush.some(([x, y]) => t > x && t < y); e.style.display = on ? (P ? 'grid' : 'block') : 'none'; if (!on) return; css(e, { color: light ? '#1b1440' : '#fff', transform: `translateY(${(1 - out(p(t, a, .3))) * 18}px)` });
+    s.forEach((x, i) => { const said = t >= c[i].a - .05, now = said && t < (c[i + 1] ? c[i + 1].a - .05 : c[i].b); css(x, { opacity: said ? 1 : .42, color: now ? (light ? '#5a3fe0' : '#ffb3a8') : '' }); }); });
+};
+window.ready = (async () => { await document.fonts.load('650 40px Head', 'A').catch(() => 0); await Promise.all([...document.images].map((i) => i.decode())); render(0); return true; })();
+</script>
+<script>{ const parts = [[73.2, 95.25, 94.7], [122.72, 126.3, 125.97], [129.3, 131.3, 131.3]], full = window.render;
+window.render = (u) => { let s = 0; for (const [i, [a, b, last]] of parts.entries()) { if (u < s + b - a || i === parts.length - 1) return full(Math.min(a + u - s, last)); s += b - a; } }; }</script>
